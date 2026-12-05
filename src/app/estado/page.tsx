@@ -9,7 +9,12 @@ import { formatDate, formatDateTime, formatTime, relativeMinutes } from '@/lib/f
 import { INCIDENT_STATUS_LABEL, STATE_LABEL, getNetworkStatus } from '@/lib/status';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Estado da rede', description: 'Estado em tempo real dos serviços da G Tecnologia, incidentes e manutenções por zona.' };
+export const metadata: Metadata = {
+  title: 'Estado da rede — incidentes e manutenções',
+  description: 'Estado em tempo real da internet G Tecnologia por zona: incidentes em curso, manutenções programadas e disponibilidade dos últimos 90 dias.',
+  alternates: { canonical: '/estado' },
+  openGraph: { url: '/estado' },
+};
 
 const pct = (v: number) => `${v.toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
 

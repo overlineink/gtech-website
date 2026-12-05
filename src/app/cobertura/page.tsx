@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { CoverageMap } from '@/components/coverage-map';
+import { JsonLd, breadcrumbLd } from '@/components/json-ld';
 import { Icon } from '@/components/icons';
 import { Shell } from '@/components/shell';
 import { getCatalog } from '@/lib/catalog';
@@ -7,7 +9,12 @@ import { formatDate } from '@/lib/format';
 import { STATE_LABEL, getNetworkStatus } from '@/lib/status';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Zonas de cobertura', description: 'Veja onde a rede da G Tecnologia já chega em Luanda e as zonas em expansão.' };
+export const metadata: Metadata = {
+  title: 'Zonas de cobertura — internet em Cacuaco e Luanda',
+  description: 'Veja onde a internet da G Tecnologia já chega: disponível em Cacuaco e sob consulta em Luanda Centro, Cazenga, Viana, Talatona, Kilamba, Icolo e Bengo e Belas.',
+  alternates: { canonical: '/cobertura' },
+  openGraph: { url: '/cobertura' },
+};
 
 export default async function CoberturaPage({ searchParams }: { searchParams: Promise<{ zona?: string }> }) {
   const { zona } = await searchParams;
@@ -22,6 +29,7 @@ export default async function CoberturaPage({ searchParams }: { searchParams: Pr
 
   return (
     <Shell current="Cobertura">
+      <JsonLd data={breadcrumbLd([{ name: 'Início', path: '/' }, { name: 'Cobertura', path: '/cobertura' }])} />
       <section className="wrap flex flex-col gap-5 pb-20 pt-14">
         <h1 className="text-[40px] font-semibold sm:text-[52px]">Onde a rede já chega</h1>
         <ul className="flex flex-wrap gap-5 text-sm text-ink-2" aria-label="Legenda">
@@ -30,6 +38,12 @@ export default async function CoberturaPage({ searchParams }: { searchParams: Pr
           <li className="flex items-center gap-1.5"><Icon name="dash" size={16} strokeWidth={3} />Brevemente</li>
         </ul>
         <CoverageMap zones={zones} live={live} initial={zona} />
+        <nav aria-labelledby="h-zonas" className="mt-6 flex flex-col gap-3">
+          <h2 id="h-zonas" className="text-[24px] font-semibold">Internet por zona</h2>
+          <ul className="flex flex-wrap gap-2.5">
+            {zones.map((z) => <li key={z.slug}><Link href={`/cobertura/${z.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-[15px]">Internet em {z.name}</Link></li>)}
+          </ul>
+        </nav>
       </section>
     </Shell>
   );

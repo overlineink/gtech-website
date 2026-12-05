@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { company } from '@data/site-content';
 import { Shell } from '@/components/shell';
@@ -9,6 +10,15 @@ const PAGES: Record<string, { title: string; body: string[] }> = {
 };
 
 export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const slug = (await params).slug;
+  const page = PAGES[slug];
+  if (!page) return { robots: { index: false } };
+  // Enquanto o texto oficial não chegar (há marcadores [ ]), a página fica fora do Google.
+  const draft = page.body.some((b) => /\[[^\]]*\]/.test(b));
+  return { title: page.title, description: `${page.title} da G Tecnologia.`, alternates: { canonical: `/legal/${slug}` }, ...(draft ? { robots: { index: false, follow: true } } : {}) };
+}
 
 export default async function LegalPage({ params }: { params: Promise<{ slug: string }> }) {
   const page = PAGES[(await params).slug];

@@ -4,6 +4,7 @@ import { CoverageChecker } from '@/components/home/coverage-checker';
 import { Diagnostic } from '@/components/home/diagnostic';
 import { PlansSection } from '@/components/home/plans-section';
 import { Icon, type IconName } from '@/components/icons';
+import { JsonLd, faqLd, organizationLd, plansLd, websiteLd } from '@/components/json-ld';
 import { NetworkArcs } from '@/components/network-arcs';
 import { Shell } from '@/components/shell';
 import { STATE_STYLE } from '@/components/status-ui';
@@ -29,6 +30,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   return (
     <Shell>
+      <JsonLd data={[organizationLd(zones), websiteLd(), plansLd(plans), ...(faqLd() ? [faqLd()!] : [])]} />
       <section className="wrap flex flex-wrap items-start gap-12 pb-14 pt-12 sm:pt-16">
         <div className="min-w-0 flex-[1_1_560px]">
           <CoverageChecker zones={zones} greeting={greeting()} initialZone={sp.zona} />
@@ -96,7 +98,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         <ul className="flex min-w-0 flex-[1_1_560px] flex-wrap content-start gap-2.5">
           {zones.map((z) => {
             const c = ZONE_CHIP[z.status];
-            return <li key={z.slug} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium ${c.cls}`}><Icon name={c.icon} size={16} strokeWidth={2.6} />{z.name} · {c.label}</li>;
+            return <li key={z.slug}><Link href={`/cobertura/${z.slug}`} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium hover:opacity-85 ${c.cls}`}><Icon name={c.icon} size={16} strokeWidth={2.6} />Internet em {z.name} · {c.label}</Link></li>;
           })}
         </ul>
       </section>

@@ -8,6 +8,7 @@ import { LUANDA_OFFSET_MS, formatDate } from '@/lib/format';
 import { TOO_MANY, allowed, clientIp } from '@/lib/rate-limit';
 import { sendSms } from '@/lib/sms';
 import { optionalEmail, phoneSchema, str, toFieldErrors, type FormState } from '@/lib/validation';
+import { siteUrl } from '@/lib/site';
 
 async function zoneBySlug(slug: string) {
   const [z] = await db.select().from(s.zones).where(eq(s.zones.slug, slug)).limit(1);
@@ -59,7 +60,7 @@ export async function createTicket(_: FormState, fd: FormData): Promise<FormStat
     name: d.name, phone: d.phone, email: d.email, customerCode: d.customerCode || null, category: d.category,
     description: d.description, contactPref: d.contactPref, customerId: customer?.id ?? null,
   }).returning({ code: s.tickets.code });
-  void sendSms(d.phone, `G Tecnologia: recebemos o seu pedido ${t.code}. Respondemos em breve. Acompanhe em ${process.env.SITE_URL ?? ''}/suporte`).catch(() => {});
+  void sendSms(d.phone, `G Tecnologia: recebemos o seu pedido ${t.code}. Respondemos em breve. Acompanhe em ${siteUrl()}/suporte`).catch(() => {});
   return { ok: true, data: { code: t.code, category: d.category } };
 }
 

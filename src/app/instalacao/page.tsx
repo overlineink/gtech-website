@@ -6,7 +6,12 @@ import { getCatalog } from '@/lib/catalog';
 import { LUANDA_OFFSET_MS } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Pedir instalação', description: 'Peça a instalação da internet G Tecnologia em 4 passos e escolha o dia da visita do técnico.' };
+export const metadata: Metadata = {
+  title: 'Pedir instalação de internet',
+  description: 'Peça a instalação da internet G Tecnologia em 4 passos e escolha o dia da visita do técnico. Instalação 75 000 Kz + 1.ª mensalidade; planos desde 15 000 Kz/mês.',
+  alternates: { canonical: '/instalacao' },
+  openGraph: { url: '/instalacao' },
+};
 
 /** Próximos 5 dias úteis a partir de amanhã (hora de Luanda). */
 function nextWorkingDays(n = 5) {

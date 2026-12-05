@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Os geradores de imagem (Open Graph / ícone) leem ficheiros de public/.
+  outputFileTracingIncludes: { '/opengraph-image': ['./public/logo.png'], '/apple-icon': ['./public/icon.svg'] },
   images: { formats: ['image/avif', 'image/webp'] },
   async headers() {
     return [{

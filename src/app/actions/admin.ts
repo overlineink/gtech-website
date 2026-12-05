@@ -10,6 +10,7 @@ import { allowed, clientIp } from '@/lib/rate-limit';
 import { endAdminSession, getAdminSession, startAdminSession } from '@/lib/session';
 import { sendSms } from '@/lib/sms';
 import { str, toFieldErrors, type FormState } from '@/lib/validation';
+import { siteUrl } from '@/lib/site';
 
 async function requireAdmin() {
   const session = await getAdminSession();
@@ -70,7 +71,7 @@ export async function createIncident(_: FormState, fd: FormData): Promise<FormSt
   const zoneId = d.zoneId && d.zoneId > 0 ? d.zoneId : null;
   const [inc] = await db.insert(s.incidents).values({ title: d.title, serviceId: d.serviceId, zoneId, severity: d.severity, eta: d.eta || null }).returning();
   await db.insert(s.incidentUpdates).values({ incidentId: inc.id, status: 'investigating', message: d.message });
-  if (d.notify) await notifySubscribers(zoneId, `G Tecnologia: ${d.title}. ${d.message} Siga em ${process.env.SITE_URL ?? ''}/estado`);
+  if (d.notify) await notifySubscribers(zoneId, `G Tecnologia: ${d.title}. ${d.message} Siga em ${siteUrl()}/estado`);
   refreshPublic();
   return { ok: true, message: 'Incidente publicado.' };
 }
@@ -133,7 +134,7 @@ export async function updateTicket(fd: FormData) {
   }).where(eq(s.tickets.id, id)).returning();
   if (t && reply) {
     await db.insert(s.ticketMessages).values({ ticketId: id, author: 'staff', body: reply });
-    await sendSms(t.phone, `G Tecnologia: nova resposta ao pedido ${t.code}. Veja em ${process.env.SITE_URL ?? ''}/suporte`).catch(() => {});
+    await sendSms(t.phone, `G Tecnologia: nova resposta ao pedido ${t.code}. Veja em ${siteUrl()}/suporte`).catch(() => {});
   }
   revalidatePath('/admin/tickets');
   revalidatePath(`/admin/tickets/${t?.code}`);

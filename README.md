@@ -140,3 +140,13 @@ Build de produção sem erros. Código revisto por um revisor independente (segu
 - Se existe fidelização (`installation.commitmentMonths`); campanha (desligada).
 - Mini-UPS e ponto Wi-Fi extra: se existem e preços.
 - Fornecedor de SMS; credenciais AppyPay; textos legais (termos, privacidade, reclamações).
+
+## SEO
+
+- `SITE_URL` define o domínio usado em canónicos, sitemap, Open Graph e links das SMS (ex.: `https://www.gtech.ao`). Sem ele, usa o domínio de produção da Vercel.
+- O site só é indexável no domínio definitivo: em `*.vercel.app`, pré-visualizações ou localhost, `robots.txt` bloqueia tudo e as páginas levam `noindex`. `SEO_INDEX=true|false` força o comportamento.
+- Gerados automaticamente: `/robots.txt`, `/sitemap.xml` (inclui uma página por zona), `/manifest.webmanifest`, `/opengraph-image`, `/apple-icon`.
+- Páginas por zona em `/cobertura/[zona]` (ex.: “Internet em Cacuaco”), com planos, FAQ e dados estruturados.
+- Dados estruturados (JSON-LD): Organization/LocalBusiness, WebSite, Service com ofertas em AOA, FAQPage e BreadcrumbList. Respostas com marcadores `[ ]` ficam de fora até serem confirmadas.
+- Páginas legais com texto provisório ficam com `noindex` até o texto oficial ser inserido.
+- Verificação: defina `GOOGLE_SITE_VERIFICATION` (Search Console) e/ou `BING_SITE_VERIFICATION`.

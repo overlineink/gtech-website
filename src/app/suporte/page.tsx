@@ -7,7 +7,12 @@ import { SupportCenter } from '@/components/forms/support-center';
 import { STATE_LABEL, getStatusSummary } from '@/lib/status';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Suporte', description: 'Abra um ticket de suporte ou acompanhe um pedido. Resposta rápida por WhatsApp, telefone ou e-mail.' };
+export const metadata: Metadata = {
+  title: 'Suporte ao cliente 24 horas',
+  description: 'Abra um ticket de suporte ou acompanhe um pedido. Apoio 24 horas por WhatsApp, telefone (924 423 712) ou e-mail.',
+  alternates: { canonical: '/suporte' },
+  openGraph: { url: '/suporte' },
+};
 
 export default async function SuportePage({ searchParams }: { searchParams: Promise<{ categoria?: string }> }) {
   const { categoria } = await searchParams;
