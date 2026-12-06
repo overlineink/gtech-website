@@ -3,6 +3,7 @@ import type { ServiceState } from '@/lib/status';
 import { STATE_STYLE } from '../status-ui';
 import { Icon } from '../icons';
 import { NetworkArcs } from '../network-arcs';
+import { BrandArcs } from '../art/brand-arcs';
 
 const DARK_CHIP: Record<ServiceState, string> = {
   ok: 'bg-[#123D2A] text-[#7EE2A8]',
@@ -13,10 +14,10 @@ const DARK_CHIP: Record<ServiceState, string> = {
 
 export function NetworkBand({ items, updated }: { items: { id: number; name: string; state: ServiceState }[]; updated: string }) {
   return (
-    <section aria-labelledby="h-rede" className="slant-tb bg-ink text-white">
-      <div className="wrap grid items-center gap-10 py-[calc(4vw+56px)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+    <section aria-labelledby="h-rede" className="slant-tb relative overflow-hidden bg-ink text-white">
+      <BrandArcs id="ba-rede" className="absolute -left-24 bottom-[3vw] w-[520px] opacity-25" />
+      <div className="wrap relative grid items-center gap-10 py-[calc(4vw+56px)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div className="flex flex-col gap-4">
-          <p className="kicker text-cyan">Transparência total</p>
           <h2 id="h-rede" className="text-[36px] font-extrabold leading-[1.05] text-white sm:text-[48px]">A nossa rede, à vista de todos.</h2>
           <p className="max-w-[460px] text-lg text-[#C8CEDC]">Se houver uma falha na sua zona, sabe primeiro aqui — com a causa, o que estamos a fazer e a previsão. Também avisamos por SMS.</p>
           <div className="mt-2 flex flex-wrap gap-3">

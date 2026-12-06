@@ -137,8 +137,8 @@ export default async function ZonaPage({ params }: Props) {
         <section aria-labelledby="h-faq" className="flex max-w-[760px] flex-col gap-3">
           <h2 id="h-faq" className="text-[30px] font-semibold">Perguntas frequentes</h2>
           {faqs.map((f) => (
-            <details key={f.q} className="border-b border-line py-4">
-              <summary className="cursor-pointer font-display text-lg font-semibold">{f.q}</summary>
+            <details key={f.q} className="group border-b border-line py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold marker:content-none">{f.q}<Icon name="chevron" size={18} className="shrink-0 rotate-90 transition-transform group-open:-rotate-90" /></summary>
               <p className="mt-2 text-ink-2">{f.a}</p>
             </details>
           ))}

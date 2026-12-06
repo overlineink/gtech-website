@@ -55,25 +55,27 @@ export function PromoCarousel({ slides }: { slides: Promo[] }) {
   const id = useId();
   const s = slides[i];
   const go = (n: number) => setI((n + slides.length) % slides.length);
+  const [x0, setX0] = useState<number | null>(null);
   return (
-    <div className="flex min-w-0 flex-col gap-4" aria-roledescription="carrossel" aria-label="Novidades G Tecnologia">
-      <div id={`${id}-slide`} role="group" aria-roledescription="destaque" aria-label={`${i + 1} de ${slides.length}`}
+    <div role="region" className="flex min-w-0 flex-col gap-4" aria-roledescription="carrossel" aria-label="Novidades G Tecnologia">
+      <div id={`${id}-slide`} aria-live="polite" aria-label={`Destaque ${i + 1} de ${slides.length}`}
+        onTouchStart={(e) => setX0(e.touches[0].clientX)} onTouchEnd={(e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); setX0(null); }}
         className={`relative grid min-h-[340px] overflow-hidden rounded-2xl md:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] ${TONE[s.tone]}`}>
-        <div aria-hidden="true" className="bg-waves absolute inset-0 opacity-50 mix-blend-overlay" />
+        <svg aria-hidden="true" viewBox="0 0 400 400" className="pointer-events-none absolute -bottom-40 -right-28 w-[440px] opacity-20"><g fill="none" stroke="currentColor" strokeWidth="34" strokeLinecap="round"><path d="M40 260a160 160 0 0 1 320 0" /><path d="M110 260a90 90 0 0 1 180 0" /></g></svg>
         <div className="relative flex flex-col justify-center gap-3 p-8 sm:p-10">
           <p className="kicker opacity-90">{s.kicker}</p>
           <h3 className="text-[30px] font-extrabold leading-[1.05] sm:text-[38px]">{s.title}</h3>
           <p className="max-w-[420px] text-[17px] opacity-90">{s.body}</p>
-          <Link href={s.cta.href} className={`mt-2 self-start ${s.tone === 'cyan' ? 'btn-primary' : 'btn-light'}`}>{s.cta.label}</Link>
+          <Link href={s.cta.href} className={`mt-2 self-start ${s.tone === 'cyan' ? 'btn-ink' : 'btn-light'}`}>{s.cta.label}</Link>
         </div>
         <div className="relative hidden items-center justify-center p-6 md:flex"><div className="aspect-[11/10] w-full max-w-[280px]"><Art kind={s.art} /></div></div>
       </div>
       <div className="flex items-center gap-3">
-        <div role="tablist" aria-label="Escolher destaque" className="flex flex-1 gap-2">
+        <div className="flex flex-1 gap-2">
           {slides.map((x, n) => (
-            <button key={x.title} type="button" role="tab" aria-selected={n === i} aria-controls={`${id}-slide`} aria-label={x.title} onClick={() => setI(n)}
+            <button key={x.title} type="button" aria-current={n === i ? 'true' : undefined} aria-controls={`${id}-slide`} aria-label={`Destaque ${n + 1} de ${slides.length}: ${x.title}`} onClick={() => setI(n)}
               className="group flex min-h-11 flex-1 items-center">
-              <span className={`h-[3px] w-full rounded-full transition-colors ${n === i ? 'bg-ink' : 'bg-line group-hover:bg-field'}`} />
+              <span className={`h-1 w-full rounded-full transition-colors ${n === i ? 'bg-ink' : 'bg-field/60 group-hover:bg-field'}`} />
             </button>
           ))}
         </div>

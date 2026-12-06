@@ -12,6 +12,9 @@ export function startOfLuandaDay(d: Date): Date {
   return new Date(Date.parse(`${k}T00:00:00Z`) - LUANDA_OFFSET_MS);
 }
 
+/** Remove marcadores de texto provisório [ ] antes de mostrar ao público. */
+export const stripPlaceholders = (v: string) => v.replace(/[[\]]/g, '');
+
 export function formatKz(value: number | null | undefined): string {
   if (value == null) return '[PREÇO] Kz';
   return `${new Intl.NumberFormat('pt-AO', { maximumFractionDigits: 0 }).format(value)} Kz`;

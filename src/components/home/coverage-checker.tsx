@@ -27,7 +27,6 @@ export function CoverageChecker({ zones, initialZone }: { zones: ZoneDTO[]; init
   return (
     <div className="grid items-start gap-8 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
       <div className="flex flex-col gap-3">
-        <p className="kicker text-brand">Teste de cobertura</p>
         <h2 id="h-cobertura" className="text-[32px] font-extrabold leading-[1.05] sm:text-[40px]">Tem rede na sua rua?</h2>
         <p className="text-lg text-muted">Diga-nos o bairro ou um ponto de referência. Respondemos na hora — e se for preciso, um técnico confirma a linha de vista da antena.</p>
       </div>

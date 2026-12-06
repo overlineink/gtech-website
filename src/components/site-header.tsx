@@ -9,7 +9,6 @@ const NAV = [
   { label: 'Planos', href: '/#planos' },
   { label: 'Cobertura', href: '/cobertura' },
   { label: 'Estado da rede', href: '/estado' },
-  { label: 'Empresas', href: '/?segmento=empresas#planos' },
   { label: 'Ajuda', href: '/suporte' },
 ];
 

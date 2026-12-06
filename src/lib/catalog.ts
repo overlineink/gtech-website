@@ -1,6 +1,7 @@
 import 'server-only';
 import { asc, eq } from 'drizzle-orm';
 import { db, schema as s } from '@/db';
+import { stripPlaceholders } from './format';
 
 export async function getZones() {
   return db.select().from(s.zones).orderBy(asc(s.zones.sortOrder));
@@ -24,7 +25,7 @@ export type PlanDTO = {
 export async function getCatalog() {
   const [zones, plans] = await Promise.all([getZones(), getPlans()]);
   const z: ZoneDTO[] = zones.map(({ slug, name, status, technology, maxSpeed, installEta, forecast, freeInstall, mapCol, mapRow }) =>
-    ({ slug, name, status, technology, maxSpeed, installEta, forecast, freeInstall, mapCol, mapRow }));
+    ({ slug, name, status, technology, maxSpeed, installEta: stripPlaceholders(installEta), forecast: forecast && stripPlaceholders(forecast), freeInstall, mapCol, mapRow }));
   const p: PlanDTO[] = plans.map(({ slug, name, segment, downloadMbps, uploadMbps, priceKz, pricePrefix, features, audience, ctaLabel }) =>
     ({ slug, name, segment, downloadMbps, uploadMbps, priceKz, pricePrefix, features, audience, ctaLabel }));
   return { zones: z, plans: p };
