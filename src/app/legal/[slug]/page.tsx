@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { company } from '@data/site-content';
+import { PageHero } from '@/components/page-hero';
 import { Shell } from '@/components/shell';
 
 const PAGES: Record<string, { title: string; body: string[] }> = {
@@ -25,8 +26,8 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
   if (!page) notFound();
   return (
     <Shell>
-      <article className="wrap flex max-w-[800px] flex-col gap-4 pb-20 pt-14">
-        <h1 className="text-[36px] font-semibold">{page.title}</h1>
+      <PageHero kicker="Informação legal" title={page.title} />
+      <article className="wrap flex max-w-[800px] flex-col gap-4 pb-20 pt-10">
         {page.body.map((p) => <p key={p} className="text-ink-2">{p}</p>)}
         <p className="text-ink-2">Contactos: <a href={company.whatsapp.href}>WhatsApp {company.whatsapp.label}</a> · <a href={company.email.href}>{company.email.label}</a></p>
       </article>

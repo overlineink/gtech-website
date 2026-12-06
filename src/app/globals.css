@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
-  --font-display: 'Lexend Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-sans: 'Red Hat Text Variable', system-ui, sans-serif;
+  --font-display: 'Red Hat Display Variable', 'Red Hat Text Variable', system-ui, sans-serif;
 
   --color-ink: #0B0D14;
   --color-ink-2: #3A3F4B;
@@ -12,6 +12,9 @@
   --color-line: #E3E6ED;
   --color-field: #7A8094; /* bordas de campos: ≥3:1 sobre branco e sobre surface */
   --color-dark: #1C2030;
+  --color-night: #0E1A4F;   /* azul-noite: hero e blocos de marca */
+  --color-night-2: #16246A;
+  --color-soft: #F2F3F5;    /* cinzento claro de rodapé/secções (estilo NOS) */
 
   --color-brand: #1F4FD8;
   --color-brand-700: #163BA6;
@@ -30,14 +33,14 @@
 @layer base {
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body { @apply bg-white text-ink font-sans antialiased; line-height: 1.55; }
-  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.025em; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
   a { @apply text-brand hover:text-brand-700; }
   :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
 @utility wrap { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8; }
-@utility card { @apply rounded-3xl bg-surface; }
+@utility card { @apply rounded-2xl bg-surface; }
 @utility btn { @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-[22px] text-[15px] font-semibold no-underline transition-colors disabled:cursor-not-allowed disabled:opacity-60; }
 @utility btn-primary { @apply btn bg-ink text-white hover:bg-ink-2 hover:text-white; }
 @utility btn-outline { @apply btn border-[1.5px] border-ink bg-white text-ink hover:bg-surface hover:text-ink; }
@@ -48,3 +51,17 @@
 @utility label { @apply flex flex-col gap-1.5 text-[13px] font-medium text-muted; }
 @utility err { @apply m-0 text-sm font-medium text-error; }
 @utility eyebrow { @apply text-[13px] font-semibold tracking-[0.08em]; }
+
+/* ---------- Linguagem visual G Tecnologia ---------- */
+/* Cortes diagonais entre secções */
+@utility slant-b { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%); }
+@utility slant-t { clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%); }
+@utility slant-tb { clip-path: polygon(0 4vw, 100% 0, 100% calc(100% - 4vw), 0 100%); }
+/* Padrão de ondas Wi-Fi (arcos do logótipo) */
+@utility bg-waves {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M12 60a48 48 0 0 1 96 0' stroke='%23579CEA' stroke-opacity='.22' stroke-width='9'/%3E%3Cpath d='M30 60a30 30 0 0 1 60 0' stroke='%236B45C2' stroke-opacity='.28' stroke-width='9'/%3E%3Cpath d='M-48 120a48 48 0 0 1 96 0M72 120a48 48 0 0 1 96 0' stroke='%2319C3E6' stroke-opacity='.14' stroke-width='9'/%3E%3C/g%3E%3Ccircle cx='60' cy='60' r='6' fill='%2319C3E6' fill-opacity='.35'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+@utility link-row { @apply flex min-h-14 items-center justify-between gap-4 border-b border-line py-3 font-medium text-ink no-underline hover:text-brand; }
+@utility btn-dark-outline { @apply btn border-[1.5px] border-ink bg-transparent text-ink hover:bg-ink/5 hover:text-ink; }
+@utility kicker { @apply font-display text-sm font-semibold uppercase tracking-[0.12em]; }

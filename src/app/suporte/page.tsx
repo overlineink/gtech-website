@@ -4,6 +4,7 @@ import { company } from '@data/site-content';
 import { WarnTriangle } from '@/components/icons';
 import { Shell } from '@/components/shell';
 import { SupportCenter } from '@/components/forms/support-center';
+import { PageHero } from '@/components/page-hero';
 import { STATE_LABEL, getStatusSummary } from '@/lib/status';
 
 export const dynamic = 'force-dynamic';
@@ -20,8 +21,8 @@ export default async function SuportePage({ searchParams }: { searchParams: Prom
   const inc = status.active[0];
   return (
     <Shell current="Suporte">
-      <section className="wrap flex flex-col gap-5 pt-14">
-        <h1 className="text-[40px] font-semibold sm:text-[52px]">Como podemos ajudar?</h1>
+      <PageHero kicker="Apoio 24 horas" title="Como podemos ajudar?" lede={<p>Abra um ticket, acompanhe um pedido ou fale connosco por WhatsApp e telefone, a qualquer hora.</p>} />
+      <section className="wrap flex flex-col gap-5 pt-10">
         {inc && (
           <Link href="/estado" className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] bg-warn-bg px-[22px] py-[18px] text-warn-fg hover:text-warn-fg">
             <span className="flex items-center gap-3 text-[15px]"><WarnTriangle />

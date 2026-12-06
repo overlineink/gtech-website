@@ -1,16 +1,17 @@
 import Link from 'next/link';
-import { campaign, company, faq, quickLinks, upsells } from '@data/site-content';
+import { campaign, company, faq, upsells } from '@data/site-content';
 import { CoverageChecker } from '@/components/home/coverage-checker';
+import { Hero } from '@/components/home/hero';
+import { NetworkBand } from '@/components/home/network-band';
+import { PromoCarousel, type Promo } from '@/components/home/promo-carousel';
 import { Diagnostic } from '@/components/home/diagnostic';
 import { PlansSection } from '@/components/home/plans-section';
-import { Icon, type IconName } from '@/components/icons';
 import { JsonLd, faqLd, organizationLd, plansLd, websiteLd } from '@/components/json-ld';
-import { NetworkArcs } from '@/components/network-arcs';
 import { Shell } from '@/components/shell';
-import { STATE_STYLE } from '@/components/status-ui';
 import { getCatalog } from '@/lib/catalog';
-import { formatKz, greeting, relativeMinutes } from '@/lib/format';
+import { formatKz, relativeMinutes } from '@/lib/format';
 import { STATE_LABEL, getStatusSummary } from '@/lib/status';
+import { Icon, type IconName } from '@/components/icons';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,63 +24,60 @@ const ZONE_CHIP: Record<string, { cls: string; label: string; icon: IconName }> 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ segmento?: string; zona?: string }> }) {
   const sp = await searchParams;
   const [{ zones, plans }, status] = await Promise.all([getCatalog(), getStatusSummary()]);
-  const arcServices = status.services.slice(0, 4);
   const first = status.active[0];
   const zoneNotice = first ? `${STATE_LABEL[first.severity].toLowerCase()} — ${first.serviceName}${first.zoneName ? ` em ${first.zoneName}` : ''}` : null;
-  const ariaStatus = `Estado da rede agora: ${arcServices.map((x) => `${x.service.name} ${STATE_LABEL[x.state]}`).join(', ')}. Ver detalhes.`;
+  const priced = plans.filter((p) => p.segment === 'residential' && p.priceKz != null).map((p) => p.priceKz!);
+  const fromKz = priced.length ? new Intl.NumberFormat('pt-AO').format(Math.min(...priced)) : '15 000';
+  const live = zones.find((z) => z.status === 'available');
+
+  const promos: Promo[] = [
+    { kicker: live ? `Já disponível em ${live.name}` : 'Instalação rápida', title: `Internet instalada em ${(live?.installEta ?? '24–48 h').replace(/[[\]]/g, '').replace(/ /g, '\u00a0')}`, body: 'Um técnico da zona monta a antena Ubiquiti, configura o Wi-Fi e só sai quando estiver tudo a funcionar.', cta: { label: 'Pedir instalação', href: '/instalacao' }, tone: 'cyan', art: 'install' },
+    { kicker: 'Cortes de energia', title: 'Faltou a luz? A internet continua.', body: 'Uma mini-UPS mantém o router e a antena ligados durante os cortes. Peça-a com a instalação.', cta: { label: 'Saber mais', href: '/instalacao#extras' }, tone: 'violet', art: 'power' },
+    { kicker: 'Sem filas', title: 'Pague a fatura com Multicaixa Express', body: 'Na Área de Cliente entra com o seu número de telemóvel e paga em segundos, ou por referência Multicaixa.', cta: { label: 'Ir para a Área de Cliente', href: '/cliente' }, tone: 'blue', art: 'pay' },
+  ];
+
+  const shortcuts: { label: string; href: string; icon: IconName }[] = [
+    { label: 'Estou sem internet', href: '/#diagnostico', icon: 'wifi' },
+    { label: 'Pagar a fatura', href: '/cliente', icon: 'card' },
+    { label: 'Pedir instalação', href: '/instalacao', icon: 'tool' },
+    { label: 'Abrir ou acompanhar ticket', href: '/suporte', icon: 'ticket' },
+    { label: 'Ver zonas de cobertura', href: '/cobertura', icon: 'pin' },
+    { label: 'Internet para empresas', href: '/?segmento=empresas#planos', icon: 'building' },
+  ];
 
   return (
     <Shell>
       <JsonLd data={[organizationLd(zones), websiteLd(), plansLd(plans), ...(faqLd() ? [faqLd()!] : [])]} />
-      <section className="wrap flex flex-wrap items-start gap-12 pb-14 pt-12 sm:pt-16">
-        <div className="min-w-0 flex-[1_1_560px]">
-          <CoverageChecker zones={zones} greeting={greeting()} initialZone={sp.zona} />
-        </div>
-        <Link href="/estado" aria-label={ariaStatus} className="w-full max-w-[420px] flex-[1_1_340px] text-ink hover:text-ink">
-          <div className="card flex flex-col gap-4 p-7">
-            <div className="flex items-center justify-between"><span className="font-display text-[17px] font-semibold">A rede, agora</span><span className="text-xs text-subtle">atualizado {relativeMinutes(status.generatedAt)}</span></div>
-            <NetworkArcs states={arcServices.map((x) => x.state)} className="h-auto max-h-[210px] w-full" />
-            <ul className="flex flex-col">
-              {arcServices.map((x) => {
-                const st = STATE_STYLE[x.state];
-                return (
-                  <li key={x.service.id} className="flex items-center justify-between gap-2.5 border-t border-line py-2 text-sm">
-                    <span className="flex items-center gap-2.5"><span className="w-[52px] font-display text-[11px] font-semibold text-subtle">{x.service.arcLabel}</span>{x.service.name}</span>
-                    <span className={`flex items-center gap-1.5 font-semibold ${x.state === 'ok' ? 'text-ok-fg' : x.state === 'degraded' ? 'text-warn-fg' : x.state === 'outage' ? 'text-down-fg' : 'text-mnt-fg'}`}>
-                      <Icon name={st.icon} size={14} strokeWidth={3} />{st.label}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-            <span className="text-sm font-semibold text-brand">Ver estado completo →</span>
+      <Hero fromKz={fromKz} zoneName={live?.name ?? 'Luanda'} />
+
+      <section id="cobertura" aria-labelledby="h-cobertura" className="scroll-mt-20 bg-white">
+        <div className="wrap py-16"><CoverageChecker zones={zones} initialZone={sp.zona} /></div>
+      </section>
+
+      <section aria-labelledby="h-procura" className="bg-soft">
+        <div className="wrap grid gap-10 py-16 lg:grid-cols-[300px_minmax(0,1fr)]">
+          <div>
+            <p className="text-lg text-muted">Olá.</p>
+            <h2 id="h-procura" className="text-[26px] font-extrabold">O que procura hoje?</h2>
+            <nav aria-label="Atalhos" className="mt-4">
+              <ul>
+                {shortcuts.map((q) => (
+                  <li key={q.label}><Link href={q.href} className="link-row"><span className="flex items-center gap-3"><Icon name={q.icon} size={22} strokeWidth={1.8} className="text-brand" />{q.label}</span><Icon name="chevron" size={16} className="text-muted" /></Link></li>
+                ))}
+              </ul>
+            </nav>
           </div>
-        </Link>
-      </section>
-
-      <section className="wrap flex flex-col gap-3.5 pb-14">
-        <h2 className="text-2xl font-semibold">Olá. O que procura hoje?</h2>
-        <nav aria-label="Atalhos" className="flex flex-wrap gap-2.5">
-          {quickLinks.map((q) => <Link key={q.label} href={q.href} className="pill">{q.label}</Link>)}
-        </nav>
-      </section>
-
-      <section id="diagnostico" className="wrap grid scroll-mt-4 gap-4 pb-[72px] md:grid-cols-3">
-        <Diagnostic zoneNotice={zoneNotice} upsellPrice={formatKz(upsells.miniUps.priceKz)} />
-        <Link href="/cliente" className="card flex min-h-[220px] flex-col justify-between gap-4 p-7 text-ink hover:text-ink">
-          <span className="font-display text-2xl font-semibold">Pague a fatura com Multicaixa Express</span>
-          <span className="text-muted">Ou por referência Multicaixa. Sem filas, na Área de Cliente.</span>
-          <span className="font-semibold text-brand">Pagar fatura →</span>
-        </Link>
+          <PromoCarousel slides={promos} />
+        </div>
       </section>
 
       {campaign.enabled && (
-        <section className="wrap pb-[72px]">
-          <div className="relative flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-[28px] bg-[linear-gradient(110deg,#1F4FD8_0%,#4A3FC8_55%,#6B45C2_100%)] p-8 text-white sm:p-12">
-            <NetworkArcs states={[]} gradientId="gk-promo" className="pointer-events-none absolute -bottom-16 -right-8 w-[380px] opacity-25 [&_path]:stroke-white" />
+        <section className="wrap py-12">
+          <div className="relative flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-2xl bg-brand p-8 text-white sm:p-12">
+            <div aria-hidden="true" className="bg-waves absolute inset-0 opacity-60" />
             <div className="relative flex max-w-[600px] flex-col gap-2.5">
-              <span className="eyebrow text-[#E1E8FF]">{campaign.eyebrow}</span>
-              <h2 className="text-[32px] font-semibold leading-[1.1] text-white sm:text-[40px]">{campaign.title}</h2>
+              <span className="kicker text-cyan">{campaign.eyebrow}</span>
+              <h2 className="text-[32px] font-extrabold leading-[1.1] text-white sm:text-[40px]">{campaign.title}</h2>
               <p className="text-[#EEF2FF]">{campaign.body}</p>
             </div>
             <Link href={campaign.cta.href} className="btn-light relative">{campaign.cta.label}</Link>
@@ -89,42 +87,78 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
       <PlansSection plans={plans} initialSegment={sp.segmento === 'empresas' ? 'business' : 'residential'} />
 
-      <section className="wrap flex flex-wrap gap-10 py-[72px]">
-        <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-3.5">
-          <h2 className="text-[36px] font-semibold sm:text-[44px]">Onde já estamos</h2>
-          <p className="text-muted">A rede cresce todos os meses. Sem cobertura na sua zona? Deixe o contacto e avisamos.</p>
-          <Link href="/cobertura" className="btn-outline self-start">Ver mapa de cobertura</Link>
+      <NetworkBand items={status.services.slice(0, 4).map((x) => ({ id: x.service.id, name: x.service.name, state: x.state }))} updated={relativeMinutes(status.generatedAt)} />
+
+      <section id="diagnostico" aria-label="Diagnóstico rápido" className="scroll-mt-20 bg-white">
+        <div className="wrap grid overflow-hidden py-16 md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
+          <div className="relative hidden min-h-[360px] items-center justify-center overflow-hidden rounded-l-2xl bg-night md:flex">
+            <div aria-hidden="true" className="bg-waves absolute inset-0 opacity-70" />
+            <svg viewBox="0 0 260 180" aria-hidden="true" className="relative w-[70%]">
+              <rect x="20" y="80" width="220" height="70" rx="14" fill="#F4F6FF" />
+              <path d="M70 80 L58 20 M190 80 L202 20" stroke="#F4F6FF" strokeWidth="8" strokeLinecap="round" />
+              {[60, 95, 130, 165, 200].map((x, n) => <circle key={x} cx={x} cy="115" r="8" fill={n === 2 ? '#C27A00' : '#1E9E5A'} />)}
+              <g fill="none" stroke="#19C3E6" strokeWidth="7" strokeLinecap="round"><path d="M100 40 a42 42 0 0 1 60 0" /><path d="M84 22 a66 66 0 0 1 92 0" opacity=".55" /></g>
+            </svg>
+          </div>
+          <div className="overflow-hidden rounded-2xl md:rounded-l-none"><Diagnostic zoneNotice={zoneNotice} upsellPrice={upsells.miniUps.priceKz == null ? null : formatKz(upsells.miniUps.priceKz)} /></div>
         </div>
-        <ul className="flex min-w-0 flex-[1_1_560px] flex-wrap content-start gap-2.5">
-          {zones.map((z) => {
-            const c = ZONE_CHIP[z.status];
-            return <li key={z.slug}><Link href={`/cobertura/${z.slug}`} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium hover:opacity-85 ${c.cls}`}><Icon name={c.icon} size={16} strokeWidth={2.6} />Internet em {z.name} · {c.label}</Link></li>;
-          })}
-        </ul>
       </section>
 
-      <section id="contactos" className="bg-surface">
-        <div className="wrap flex flex-wrap gap-10 py-[72px]">
-          <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-4">
-            <h2 className="text-[36px] font-semibold sm:text-[44px]">Fale connosco</h2>
-            <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(170px,1fr))]">
-              {[
-                { t: 'WhatsApp', d: `${company.whatsapp.label} · 24h`, h: company.whatsapp.href },
-                { t: 'Telefone', d: `${company.phone24h.label} · 24h`, h: company.phone24h.href },
-                { t: 'Ticket online', d: `Resposta em até ${company.supportSla}`, h: '/suporte' },
-                { t: 'E-mail', d: company.email.label, h: company.email.href },
-              ].map((c) => (
-                <a key={c.t} href={c.h} className="rounded-[20px] bg-white p-5 text-ink hover:text-ink"><b className="font-display text-[17px]">{c.t}</b><span className="block text-sm text-muted">{c.d}</span></a>
-              ))}
-            </div>
+      <section aria-labelledby="h-zonas" className="bg-soft">
+        <div className="wrap grid gap-10 py-16 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+          <div className="flex flex-col gap-3">
+            <p className="kicker text-brand">Cobertura</p>
+            <h2 id="h-zonas" className="text-[32px] font-extrabold leading-[1.05] sm:text-[40px]">Onde já estamos</h2>
+            <p className="text-lg text-muted">Começámos em Cacuaco e chegamos a outras zonas de Luanda depois de um estudo da linha de vista da antena.</p>
+            <Link href="/cobertura" className="btn-primary mt-2 self-start">Ver mapa de cobertura</Link>
           </div>
-          <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-2.5">
+          <ul className="grid gap-x-8 sm:grid-cols-2">
+            {zones.map((z) => {
+              const c = ZONE_CHIP[z.status];
+              return (
+                <li key={z.slug}>
+                  <Link href={`/cobertura/${z.slug}`} className="link-row">
+                    <span className="flex flex-col"><span>Internet em {z.name}</span><span className={`text-sm font-semibold ${z.status === 'available' ? 'text-ok-fg' : 'text-warn-fg'}`}>{c.label}</span></span>
+                    <Icon name="chevron" size={16} className="text-muted" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-label="Ajuda" className="bg-white">
+        <div className="wrap grid gap-8 py-16 md:grid-cols-3">
+          {[
+            { icon: 'search' as const, t: 'Encontre o plano certo', d: 'Diga quantas pessoas usam a internet em casa e indicamos o plano.', href: '/#planos' },
+            { icon: 'help' as const, t: 'Tire todas as dúvidas', d: 'Abra um ticket ou consulte as perguntas frequentes. Respondemos em até ' + company.supportSla + '.', href: '/suporte' },
+          ].map((x) => (
+            <Link key={x.t} href={x.href} className="group flex flex-col gap-2 text-ink hover:text-ink">
+              <Icon name={x.icon} size={28} strokeWidth={1.8} className="text-brand" />
+              <span className="flex items-center justify-between font-display text-xl font-bold">{x.t}<Icon name="chevron" size={18} className="transition-transform group-hover:translate-x-1" /></span>
+              <span className="text-muted">{x.d}</span>
+            </Link>
+          ))}
+          <div className="flex flex-col gap-2">
+            <Icon name="phone" size={28} strokeWidth={1.8} className="text-brand" />
+            <span className="font-display text-xl font-bold">Prefere que lhe liguemos?</span>
+            <span className="text-muted">Deixe-nos uma mensagem no WhatsApp e ligamos de volta, a qualquer hora.</span>
+            <a href={company.whatsapp.href} className="btn-primary mt-1 self-start">Liguem-me</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="perguntas" aria-labelledby="h-faq" className="scroll-mt-20 bg-white">
+        <div className="wrap grid gap-10 border-t border-line py-16 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+          <h2 id="h-faq" className="text-[32px] font-extrabold leading-[1.05] sm:text-[40px]">Perguntas frequentes</h2>
+          <div className="border-t border-line">
             {faq.map((q) => (
-              <details key={q.q} className="group rounded-[20px] bg-white px-[22px] py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[17px] font-medium marker:content-none">
-                  {q.q}<span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
+              <details key={q.q} className="group border-b border-line">
+                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-lg font-semibold marker:content-none">
+                  {q.q}<Icon name="chevron" size={18} className="shrink-0 rotate-90 transition-transform group-open:-rotate-90" />
                 </summary>
-                <p className="mt-2.5 text-[15px] text-muted">{q.a}</p>
+                <p className="pb-5 text-muted">{q.a.replace(/\s*\[(?:Confirmar|PREÇO)[^\]]*\]/gi, '').replace(/\[|\]/g, '')}</p>
               </details>
             ))}
           </div>

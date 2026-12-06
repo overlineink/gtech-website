@@ -3,6 +3,7 @@ import { installation, upsells } from '@data/site-content';
 import { InstallWizard } from '@/components/forms/install-wizard';
 import { Shell } from '@/components/shell';
 import { getCatalog } from '@/lib/catalog';
+import { PageHero } from '@/components/page-hero';
 import { LUANDA_OFFSET_MS } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
@@ -38,8 +39,8 @@ export default async function InstalacaoPage({ searchParams }: { searchParams: P
   const { zones, plans } = await getCatalog();
   return (
     <Shell>
-      <section className="wrap flex flex-col gap-6 pb-20 pt-12">
-        <h1 className="text-[40px] font-semibold sm:text-[52px]">Pedir instalação</h1>
+      <PageHero kicker="Aderir à G Tecnologia" title="Pedir instalação" lede={<p>Quatro passos: zona, plano, morada e o dia da visita do técnico. Confirmamos por SMS.</p>} />
+      <section className="wrap flex flex-col gap-6 pb-20 pt-10">
         <InstallWizard zones={zones} plans={plans} days={nextWorkingDays()} initial={{ zone: sp.zona, plan: sp.plano, neighborhood: sp.bairro }}
           commitmentMonths={installation.commitmentMonths} installFeeKz={installation.feeKz} firstMonthUpfront={installation.firstMonthUpfront} meshKz={upsells.meshPoint.monthlyKz} upsKz={upsells.miniUps.priceKz} />
       </section>

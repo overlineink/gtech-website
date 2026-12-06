@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { company, installation } from '@data/site-content';
 import { Icon } from '@/components/icons';
 import { JsonLd, breadcrumbLd, faqLd, plansLd } from '@/components/json-ld';
+import { PageHero } from '@/components/page-hero';
 import { Shell } from '@/components/shell';
 import { StateChip } from '@/components/status-ui';
 import { getCatalog, type ZoneDTO } from '@/lib/catalog';
@@ -78,7 +79,15 @@ export default async function ZonaPage({ params }: Props) {
         ...(z.status !== 'soon' ? [plansLd(plans, z.name)] : []),
         faqLd(faqs)!,
       ]} />
-      <article className="wrap flex flex-col gap-10 pb-20 pt-10">
+      <PageHero kicker={z.status === 'available' ? 'Disponível' : z.status === 'expanding' ? 'Sob consulta' : 'Brevemente'} title={<>Internet em <span className="text-cyan">{z.name}</span></>} lede={<p>{intro(z)}</p>}>
+        <div className="mt-2 flex flex-wrap gap-3">
+          {z.status !== 'soon'
+            ? <Link href={`/instalacao?zona=${z.slug}`} className="btn-light">{z.status === 'available' ? `Pedir instalação em ${z.name}` : 'Pedir estudo de viabilidade'}</Link>
+            : <Link href={`/cobertura?zona=${z.slug}`} className="btn-light">Avisem-me quando chegar</Link>}
+          <a href={company.whatsapp.href} className="btn-ghost-light">WhatsApp {company.whatsapp.label}</a>
+        </div>
+      </PageHero>
+      <article className="wrap flex flex-col gap-12 pb-20 pt-8">
         <nav aria-label="Caminho" className="text-sm text-muted">
           <ol className="flex flex-wrap gap-1.5">
             <li><Link href="/">Início</Link> /</li>
@@ -87,18 +96,7 @@ export default async function ZonaPage({ params }: Props) {
           </ol>
         </nav>
 
-        <header className="flex max-w-[760px] flex-col gap-4">
-          <h1 className="text-[40px] font-semibold leading-[1.05] sm:text-[56px]">Internet em {z.name}</h1>
-          <p className="text-[19px] text-muted">{intro(z)}</p>
-          <div className="flex flex-wrap gap-3">
-            {z.status !== 'soon'
-              ? <Link href={`/instalacao?zona=${z.slug}`} className="btn-primary">{z.status === 'available' ? `Pedir instalação em ${z.name}` : 'Pedir estudo de viabilidade'}</Link>
-              : <Link href={`/cobertura?zona=${z.slug}`} className="btn-primary">Avisem-me quando chegar</Link>}
-            <a href={company.whatsapp.href} className="btn-outline">WhatsApp {company.whatsapp.label}</a>
-          </div>
-        </header>
-
-        <section aria-labelledby="h-detalhes" className="card flex max-w-[760px] flex-col gap-1 p-7">
+        <section aria-labelledby="h-detalhes" className="flex max-w-[760px] flex-col gap-1">
           <h2 id="h-detalhes" className="mb-2 text-[24px] font-semibold">Como é a rede em {z.name}</h2>
           {[
             ['Tecnologia', z.technology],
@@ -122,7 +120,7 @@ export default async function ZonaPage({ params }: Props) {
             <h2 id="h-planos" className="text-[30px] font-semibold">Planos de internet em {z.name}</h2>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {residential.map((p) => (
-                <li key={p.slug} className="card flex flex-col gap-3 p-6">
+                <li key={p.slug} className="flex flex-col gap-3 rounded-2xl border border-line p-6">
                   <h3 className="text-[22px] font-semibold">{p.name}{p.downloadMbps ? ` · ${p.downloadMbps} Mbps` : ''}</h3>
                   <p className="font-display text-[28px] font-semibold">{formatKz(p.priceKz)}<span className="text-base font-normal text-muted">/mês</span></p>
                   <ul className="flex flex-col gap-1.5 text-[15px] text-ink-2">
@@ -139,8 +137,8 @@ export default async function ZonaPage({ params }: Props) {
         <section aria-labelledby="h-faq" className="flex max-w-[760px] flex-col gap-3">
           <h2 id="h-faq" className="text-[30px] font-semibold">Perguntas frequentes</h2>
           {faqs.map((f) => (
-            <details key={f.q} className="card p-5">
-              <summary className="cursor-pointer text-[17px] font-semibold">{f.q}</summary>
+            <details key={f.q} className="border-b border-line py-4">
+              <summary className="cursor-pointer font-display text-lg font-semibold">{f.q}</summary>
               <p className="mt-2 text-ink-2">{f.a}</p>
             </details>
           ))}
