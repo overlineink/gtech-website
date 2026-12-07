@@ -6,7 +6,6 @@ import { StatusSubscribe } from '@/components/forms/status-subscribe';
 import { STATE_STYLE, StateChip } from '@/components/status-ui';
 import { getZones } from '@/lib/catalog';
 import { formatDate, formatDateTime, formatTime, relativeMinutes } from '@/lib/format';
-import { PageHero } from '@/components/page-hero';
 import { INCIDENT_STATUS_LABEL, STATE_LABEL, getNetworkStatus } from '@/lib/status';
 
 export const dynamic = 'force-dynamic';
@@ -35,9 +34,12 @@ export default async function EstadoPage({ searchParams }: { searchParams: Promi
 
   return (
     <Shell current="Estado da rede">
-      <PageHero kicker="Transparência total" title="Estado da rede" lede={<p>Incidentes, manutenções e disponibilidade por zona. Atualizado {relativeMinutes(st.generatedAt)} · {formatDateTime(st.generatedAt)}.</p>} />
-      <section className="wrap flex flex-col gap-6 pt-10">
-        <div className="flex flex-wrap items-end justify-end gap-4">
+      <section className="wrap flex flex-col gap-6 pt-14">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-[15px] text-muted">Atualizado {relativeMinutes(st.generatedAt)} · {formatDateTime(st.generatedAt)}</p>
+            <h1 className="text-[40px] font-semibold sm:text-[52px]">Estado da rede</h1>
+          </div>
           <StatusSubscribe zones={covered.map(({ slug, name }) => ({ slug, name }))} defaultZone={st.zoneFilter?.slug} />
         </div>
 

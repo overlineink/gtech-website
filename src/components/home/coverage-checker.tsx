@@ -6,7 +6,7 @@ import type { ZoneDTO } from '@/lib/catalog';
 import type { FormState } from '@/lib/validation';
 import { Icon } from '../icons';
 
-export function CoverageChecker({ zones, initialZone }: { zones: ZoneDTO[]; initialZone?: string }) {
+export function CoverageChecker({ zones, greeting, initialZone }: { zones: ZoneDTO[]; greeting: string; initialZone?: string }) {
   const [zoneSlug, setZoneSlug] = useState(initialZone && zones.some((z) => z.slug === initialZone) ? initialZone : zones.find((z) => z.status === 'available')?.slug ?? zones[0]?.slug);
   const [addr, setAddr] = useState('');
   const [result, setResult] = useState<ZoneDTO | null>(null);
@@ -25,13 +25,12 @@ export function CoverageChecker({ zones, initialZone }: { zones: ZoneDTO[]; init
   const installHref = `/instalacao?zona=${zone.slug}&bairro=${encodeURIComponent(addr.trim())}`;
 
   return (
-    <div className="grid items-start gap-8 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
-      <div className="flex flex-col gap-3">
-        <p className="kicker text-brand">Teste de cobertura</p>
-        <h2 id="h-cobertura" className="text-[32px] font-extrabold leading-[1.05] sm:text-[40px]">Tem rede na sua rua?</h2>
-        <p className="text-lg text-muted">Diga-nos o bairro ou um ponto de referência. Respondemos na hora — e se for preciso, um técnico confirma a linha de vista da antena.</p>
-      </div>
-      <form onSubmit={check} noValidate aria-labelledby="h-cobertura" className="flex flex-col gap-3.5 rounded-2xl bg-white p-5 shadow-[0_1px_0_#E3E6ED,0_12px_32px_rgba(14,26,79,.08)] sm:p-6">
+    <div className="flex flex-col gap-5">
+      <p className="font-display text-[28px] font-medium text-brand" aria-live="polite">{greeting}, {zone.name}.</p>
+      <h1 className="text-[40px] font-semibold leading-[1.02] sm:text-[68px]">Internet estável, com a rede sempre à vista.</h1>
+      <p className="max-w-[560px] text-[19px] text-muted">Internet por antena em Luanda, com apoio 24 horas. Verifique a cobertura, peça a instalação e acompanhe cada falha em tempo real.</p>
+
+      <form onSubmit={check} noValidate className="card flex max-w-[640px] flex-col gap-3.5 p-5">
         <div className="flex flex-wrap items-end gap-2.5">
           <label className="label min-w-[220px] flex-1">Bairro, rua ou ponto de referência
             <input className="field" name="address" autoComplete="street-address" value={addr} onChange={(e) => { setAddr(e.target.value); setAddrError(false); }}

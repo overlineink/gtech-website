@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 // Fontes alojadas no próprio site (sem pedidos ao Google): mais rápido em redes móveis lentas.
-import '@fontsource-variable/red-hat-display';
-import '@fontsource-variable/red-hat-text';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/lexend';
 import './globals.css';
 import { isIndexable, siteUrl } from '@/lib/site';
 

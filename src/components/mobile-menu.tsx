@@ -18,7 +18,7 @@ export function MobileMenu({ items }: { items: { label: string; href: string }[]
         <Icon name={open ? 'x' : 'menu'} size={20} strokeWidth={2.2} />
       </button>
       {open && (
-        <nav id={id} aria-label="Menu" className="absolute inset-x-0 top-full z-40 flex flex-col bg-white px-5 pb-6 pt-2 shadow-[0_18px_30px_rgba(11,13,20,.15)]">
+        <nav id={id} aria-label="Menu" className="absolute inset-x-0 top-[117px] z-40 flex flex-col bg-white px-5 pb-6 pt-2 shadow-[0_18px_30px_rgba(11,13,20,.15)]">
           {items.map((m) => (
             <Link key={m.label} href={m.href} onClick={() => setOpen(false)} className="flex min-h-[52px] items-center justify-between border-b border-line font-display text-[17px] font-medium text-ink">
               {m.label}<span aria-hidden="true">→</span>

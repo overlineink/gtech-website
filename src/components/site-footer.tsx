@@ -1,54 +1,23 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { company } from '@data/site-content';
-import { Icon } from './icons';
-
-const isSet = (v: string) => !/\[[^\]]*\]/.test(v);
-
-const COLS = [
-  { t: 'Mais procurados', links: [['Planos de internet', '/#planos'], ['Internet em Cacuaco', '/cobertura/cacuaco'], ['Testar cobertura', '/cobertura'], ['Pedir instalação', '/instalacao'], ['Internet para empresas', '/?segmento=empresas#planos']] },
-  { t: 'Ajuda', links: [['Estou sem internet', '/#diagnostico'], ['Abrir ou acompanhar ticket', '/suporte'], ['Estado da rede', '/estado'], ['Pagar a fatura', '/cliente'], ['Perguntas frequentes', '/#perguntas']] },
-  { t: 'G Tecnologia', links: [['Sobre nós', '/#sobre'], ['Termos do serviço', '/legal/termos'], ['Privacidade', '/legal/privacidade'], ['Livro de Reclamações', '/legal/reclamacoes']] },
-] as const;
 
 export function SiteFooter() {
-  const legal = [isSet(company.nif) && `NIF ${company.nif}`, isSet(company.inacomLicense) && `Licença INACOM n.º ${company.inacomLicense}`].filter(Boolean).join(' · ');
   return (
-    <footer id="sobre" className="mt-0">
-      <div className="slant-t h-[4vw] bg-ink" aria-hidden="true" />
-      <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="relative bg-night px-5 pb-12 pt-12 text-white sm:px-10 lg:pl-[max(2rem,calc((100vw-1200px)/2+2rem))]">
-          <div aria-hidden="true" className="bg-waves absolute inset-0 opacity-30" />
-          <div className="relative">
-          <Image src="/logo-white.png" alt="G Tecnologia" width={286} height={66} className="h-11 w-auto" />
-          <p className="mt-8 font-display text-[26px] font-bold leading-tight">Ligados 24 horas</p>
-          <p className="mt-2 max-w-[380px] text-[#D6DDF5]">Avarias, pagamentos ou dúvidas: estamos do outro lado a qualquer hora, por telefone ou WhatsApp.</p>
-          <div className="mt-6 flex flex-wrap gap-2.5">
-            <a href={company.whatsapp.href} className="btn-light">WhatsApp {company.whatsapp.label}</a>
-            <Link href="/cliente" className="btn-ghost-light">Área de Cliente</Link>
-          </div>
-          <ul className="mt-8 flex flex-col gap-2 text-[15px] text-[#D6DDF5]">
-            <li><a href={company.phone24h.href} className="flex items-center gap-2 text-white hover:text-white"><Icon name="phone" size={17} />{company.phone24h.label}</a></li>
-            <li><a href={company.email.href} className="flex items-center gap-2 text-white hover:text-white"><Icon name="chat" size={17} />{company.email.label}</a></li>
-            <li><a href={company.facebook} className="flex items-center gap-2 text-white hover:text-white"><Icon name="user" size={17} />Facebook</a></li>
-          </ul>
+    <footer id="sobre" className="border-t border-line bg-white">
+      <div className="wrap flex flex-col gap-8 pb-28 pt-12 md:pb-10">
+        <div className="flex flex-wrap justify-between gap-8">
+          <Image src="/logo.png" alt="G Tecnologia" width={286} height={66} className="h-12 w-auto" />
+          <div className="flex flex-wrap gap-12 text-sm">
+            <div className="flex flex-col gap-2"><b>Serviços</b><Link href="/#planos">Planos residenciais</Link><Link href="/?segmento=empresas#planos">Empresas</Link><Link href="/cobertura">Cobertura</Link></div>
+            <div className="flex flex-col gap-2"><b>Apoio</b><Link href="/suporte">Tickets</Link><Link href="/estado">Estado da rede</Link><Link href="/cliente">Área de Cliente</Link></div>
+            <div className="flex flex-col gap-2"><b>Contactos</b><a href={company.whatsapp.href}>WhatsApp {company.whatsapp.label}</a><a href={company.phone24h.href}>Telefone {company.phone24h.label}</a><a href={company.email.href}>{company.email.label}</a></div>
+            <div className="flex flex-col gap-2"><b>Legal</b><Link href="/legal/termos">Termos do serviço</Link><Link href="/legal/privacidade">Privacidade</Link><Link href="/legal/reclamacoes">Livro de Reclamações</Link></div>
           </div>
         </div>
-        <div className="bg-soft px-5 pb-12 pt-12 sm:px-10 lg:pr-[max(2rem,calc((100vw-1200px)/2+2rem))]">
-          <div className="grid gap-8 sm:grid-cols-3">
-            {COLS.map((c) => (
-              <nav key={c.t} aria-label={c.t} className="flex flex-col gap-3 text-[15px]">
-                <b className="font-display text-base text-ink">{c.t}</b>
-                {c.links.map(([l, h]) => <Link key={l} href={h} className="text-ink-2 hover:text-brand">{l}</Link>)}
-              </nav>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="bg-white">
-        <div className="wrap flex flex-wrap justify-between gap-3 py-5 pb-24 text-[13px] text-muted md:pb-5">
-          <span>© {new Date().getFullYear()} {company.name}{legal ? ` · ${legal}` : ''}</span>
-          <span>{isSet(company.address) ? company.address : 'Luanda, Angola'}</span>
+        <div className="flex flex-wrap justify-between gap-3 border-t border-line pt-5 text-[13px] text-muted">
+          <span>© {new Date().getFullYear()} {company.name} · NIF {company.nif} · Licença INACOM nº {company.inacomLicense}</span>
+          <span>{company.address}</span>
         </div>
       </div>
     </footer>
@@ -57,13 +26,9 @@ export function SiteFooter() {
 
 export function SideTabs() {
   return (
-    <div className="fixed right-0 top-[42%] z-30 hidden flex-col gap-1.5 min-[1360px]:flex">
-      <Link href="/instalacao" className="flex w-[78px] flex-col items-center gap-1 rounded-l-2xl bg-cyan px-2 py-3 text-center text-[12px] font-bold leading-tight text-ink hover:text-ink">
-        <Icon name="wifi" size={20} strokeWidth={2.2} />Quer aderir?
-      </Link>
-      <Link href="/cliente" className="flex w-[78px] flex-col items-center gap-1 rounded-l-2xl bg-ink px-2 py-3 text-center text-[12px] font-bold leading-tight text-white hover:text-white">
-        <Icon name="user" size={20} strokeWidth={2.2} />Já é cliente?
-      </Link>
+    <div className="fixed right-0 top-[40%] z-30 hidden flex-col gap-2 min-[1400px]:flex">
+      <Link href="/instalacao" className="flex w-[84px] flex-col items-center rounded-l-[20px] bg-cyan px-2 py-3.5 text-center text-[13px] font-semibold text-[#04313D] hover:text-[#04313D]">Quer aderir?</Link>
+      <Link href="/cliente" className="flex w-[84px] flex-col items-center rounded-l-[20px] bg-ink px-2 py-3.5 text-center text-[13px] font-semibold text-white hover:text-white">Já é cliente?</Link>
     </div>
   );
 }
@@ -72,7 +37,7 @@ export function WhatsAppFab() {
   return (
     <a href={company.whatsapp.href} aria-label="Falar connosco no WhatsApp"
       className="fixed bottom-5 right-4 z-30 flex min-h-[54px] items-center gap-2 rounded-full bg-ink px-5 font-semibold text-white shadow-[0_8px_24px_rgba(11,13,20,.25)] hover:text-white md:hidden">
-      <Icon name="chat" size={20} strokeWidth={2} />
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z" /></svg>
       WhatsApp
     </a>
   );
