@@ -1,5 +1,4 @@
 import 'server-only';
-import { cache } from 'react';
 import { asc, desc, gte, inArray, isNull, or } from 'drizzle-orm';
 import { db, schema as s } from '@/db';
 import type { Incident, IncidentUpdate, Maintenance, Service, Zone } from '@/db/schema';
@@ -145,11 +144,11 @@ export async function getNetworkStatus(zoneSlug?: string | null, now = new Date(
 }
 
 /** Resumo curto para a barra de topo e para o cartão "A rede, agora". */
-export const getStatusSummary = cache(async function getStatusSummary() {
+export async function getStatusSummary() {
   const st = await getNetworkStatus();
   const first = st.active[0];
   const text = first
     ? `${STATE_LABEL[first.severity]} ${first.zoneName ? `em ${first.zoneName}` : `— ${first.serviceName}`}`
     : st.overall === 'maintenance' ? 'Manutenção em curso' : 'Todos os serviços normais';
   return { overall: st.overall, text, services: st.services, active: st.active, generatedAt: st.generatedAt };
-});
+}

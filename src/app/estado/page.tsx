@@ -31,7 +31,7 @@ export default async function EstadoPage({ searchParams }: { searchParams: Promi
     : st.overall === 'maintenance'
       ? { cls: 'bg-mnt-bg text-mnt-fg', dot: 'bg-mnt-bar', icon: 'wrench' as const, t: `Manutenção em curso${scope}`, d: 'Pode haver cortes curtos durante a janela anunciada.' }
       : { cls: st.overall === 'outage' ? 'bg-down-bg text-down-fg' : 'bg-warn-bg text-warn-fg', dot: st.overall === 'outage' ? 'bg-down-bar' : 'bg-warn-bar', icon: st.overall === 'outage' ? 'x' as const : 'alert' as const,
-          t: first ? first.title : `${STATE_LABEL[st.overall]}${scope}`, d: `${st.active.length > 1 ? `${st.active.length} incidentes em curso. ` : 'Os restantes serviços funcionam normalmente. '}${first?.eta ? `Previsão de resolução: ${first.eta.replace(/[[\]]/g, '')}.` : ''}` };
+          t: first ? first.title : `${STATE_LABEL[st.overall]}${scope}`, d: `${st.active.length > 1 ? `${st.active.length} incidentes em curso. ` : 'Os restantes serviços funcionam normalmente. '}${first?.eta ? `Previsão de resolução: ${first.eta}.` : ''}` };
 
   return (
     <Shell current="Estado da rede">

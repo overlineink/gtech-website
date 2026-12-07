@@ -11,8 +11,6 @@ const PATHS = {
   locate: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3',
   arrow: 'M5 12h14M13 6l6 6-6 6',
   chevron: 'M9 6l6 6-6 6',
-  mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
-  facebook: 'M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3z',
   wifi: 'M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01',
   bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
   card: 'M3 6h18v12H3zM3 10h18M7 15h4',

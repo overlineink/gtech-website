@@ -2,7 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { company } from '@data/site-content';
 import { Icon } from './icons';
-import { BrandArcs } from './art/brand-arcs';
 
 const isSet = (v: string) => !/\[[^\]]*\]/.test(v);
 
@@ -16,9 +15,10 @@ export function SiteFooter() {
   const legal = [isSet(company.nif) && `NIF ${company.nif}`, isSet(company.inacomLicense) && `Licença INACOM n.º ${company.inacomLicense}`].filter(Boolean).join(' · ');
   return (
     <footer id="sobre" className="mt-0">
-      <div className="slant-t grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="relative overflow-hidden bg-night px-5 pb-12 pt-[calc(4vw+48px)] text-white sm:px-10 lg:pl-[max(2rem,calc((100vw-1200px)/2+2rem))]">
-          <BrandArcs id="ba-footer" className="absolute -bottom-24 -right-32 w-[520px] opacity-25" />
+      <div className="slant-t h-[4vw] bg-ink" aria-hidden="true" />
+      <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="relative bg-night px-5 pb-12 pt-12 text-white sm:px-10 lg:pl-[max(2rem,calc((100vw-1200px)/2+2rem))]">
+          <div aria-hidden="true" className="bg-waves absolute inset-0 opacity-30" />
           <div className="relative">
           <Image src="/logo-white.png" alt="G Tecnologia" width={286} height={66} className="h-11 w-auto" />
           <p className="mt-8 font-display text-[26px] font-bold leading-tight">Ligados 24 horas</p>
@@ -29,17 +29,17 @@ export function SiteFooter() {
           </div>
           <ul className="mt-8 flex flex-col gap-2 text-[15px] text-[#D6DDF5]">
             <li><a href={company.phone24h.href} className="flex items-center gap-2 text-white hover:text-white"><Icon name="phone" size={17} />{company.phone24h.label}</a></li>
-            <li><a href={company.email.href} className="flex items-center gap-2 text-white hover:text-white"><Icon name="mail" size={17} />{company.email.label}</a></li>
-            <li><a href={company.facebook} className="flex items-center gap-2 text-white hover:text-white"><Icon name="facebook" size={17} />Facebook</a></li>
+            <li><a href={company.email.href} className="flex items-center gap-2 text-white hover:text-white"><Icon name="chat" size={17} />{company.email.label}</a></li>
+            <li><a href={company.facebook} className="flex items-center gap-2 text-white hover:text-white"><Icon name="user" size={17} />Facebook</a></li>
           </ul>
           </div>
         </div>
-        <div className="bg-soft px-5 pb-12 pt-[calc(4vw+48px)] sm:px-10 lg:pr-[max(2rem,calc((100vw-1200px)/2+2rem))]">
+        <div className="bg-soft px-5 pb-12 pt-12 sm:px-10 lg:pr-[max(2rem,calc((100vw-1200px)/2+2rem))]">
           <div className="grid gap-8 sm:grid-cols-3">
             {COLS.map((c) => (
-              <nav key={c.t} aria-label={c.t} className="flex flex-col gap-1.5 text-[15px]">
-                <h2 className="font-display text-base font-bold text-ink">{c.t}</h2>
-                {c.links.map(([l, h]) => <Link key={l} href={h} className="py-1 text-ink-2 hover:text-brand">{l}</Link>)}
+              <nav key={c.t} aria-label={c.t} className="flex flex-col gap-3 text-[15px]">
+                <b className="font-display text-base text-ink">{c.t}</b>
+                {c.links.map(([l, h]) => <Link key={l} href={h} className="text-ink-2 hover:text-brand">{l}</Link>)}
               </nav>
             ))}
           </div>

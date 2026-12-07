@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { campaign, company, faq, upsells } from '@data/site-content';
 import { CoverageChecker } from '@/components/home/coverage-checker';
 import { Hero } from '@/components/home/hero';
-import { BrandArcs } from '@/components/art/brand-arcs';
 import { NetworkBand } from '@/components/home/network-band';
 import { PromoCarousel, type Promo } from '@/components/home/promo-carousel';
 import { Diagnostic } from '@/components/home/diagnostic';
@@ -93,7 +92,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       <section id="diagnostico" aria-label="Diagnóstico rápido" className="scroll-mt-20 bg-white">
         <div className="wrap grid overflow-hidden py-16 md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
           <div className="relative hidden min-h-[360px] items-center justify-center overflow-hidden rounded-l-2xl bg-night md:flex">
-            <BrandArcs id="ba-diag" className="absolute -bottom-10 -left-16 w-[420px] opacity-30" />
+            <div aria-hidden="true" className="bg-waves absolute inset-0 opacity-70" />
             <svg viewBox="0 0 260 180" aria-hidden="true" className="relative w-[70%]">
               <rect x="20" y="80" width="220" height="70" rx="14" fill="#F4F6FF" />
               <path d="M70 80 L58 20 M190 80 L202 20" stroke="#F4F6FF" strokeWidth="8" strokeLinecap="round" />
@@ -108,6 +107,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       <section aria-labelledby="h-zonas" className="bg-soft">
         <div className="wrap grid gap-10 py-16 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
           <div className="flex flex-col gap-3">
+            <p className="kicker text-brand">Cobertura</p>
             <h2 id="h-zonas" className="text-[32px] font-extrabold leading-[1.05] sm:text-[40px]">Onde já estamos</h2>
             <p className="text-lg text-muted">Começámos em Cacuaco e chegamos a outras zonas de Luanda depois de um estudo da linha de vista da antena.</p>
             <Link href="/cobertura" className="btn-primary mt-2 self-start">Ver mapa de cobertura</Link>
@@ -128,22 +128,29 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         </div>
       </section>
 
-      <section aria-labelledby="h-contacto" className="relative overflow-hidden bg-brand text-white">
-        <BrandArcs id="ba-contacto" className="absolute -right-24 -top-10 w-[560px] opacity-35 [&_path]:stroke-white/40" />
-        <div className="wrap relative grid items-center gap-8 py-14 md:grid-cols-[minmax(0,1fr)_auto]">
+      <section aria-label="Ajuda" className="bg-white">
+        <div className="wrap grid gap-8 py-16 md:grid-cols-3">
+          {[
+            { icon: 'search' as const, t: 'Encontre o plano certo', d: 'Diga quantas pessoas usam a internet em casa e indicamos o plano.', href: '/#planos' },
+            { icon: 'help' as const, t: 'Tire todas as dúvidas', d: 'Abra um ticket ou consulte as perguntas frequentes. Respondemos em até ' + company.supportSla + '.', href: '/suporte' },
+          ].map((x) => (
+            <Link key={x.t} href={x.href} className="group flex flex-col gap-2 text-ink hover:text-ink">
+              <Icon name={x.icon} size={28} strokeWidth={1.8} className="text-brand" />
+              <span className="flex items-center justify-between font-display text-xl font-bold">{x.t}<Icon name="chevron" size={18} className="transition-transform group-hover:translate-x-1" /></span>
+              <span className="text-muted">{x.d}</span>
+            </Link>
+          ))}
           <div className="flex flex-col gap-2">
-            <h2 id="h-contacto" className="text-[32px] font-extrabold leading-[1.05] text-white sm:text-[40px]">Estamos aqui 24 horas por dia.</h2>
-            <p className="text-lg text-[#E6EDFF]">Avarias, dúvidas sobre planos ou pagamentos — fale com uma pessoa, a qualquer hora.</p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a href={company.phone24h.href} className="tnum font-display text-[32px] font-extrabold text-white hover:text-white sm:text-[40px]">{company.phone24h.label}</a>
-            <a href={company.whatsapp.href} className="btn-light">Falar no WhatsApp</a>
+            <Icon name="phone" size={28} strokeWidth={1.8} className="text-brand" />
+            <span className="font-display text-xl font-bold">Prefere que lhe liguemos?</span>
+            <span className="text-muted">Deixe-nos uma mensagem no WhatsApp e ligamos de volta, a qualquer hora.</span>
+            <a href={company.whatsapp.href} className="btn-primary mt-1 self-start">Liguem-me</a>
           </div>
         </div>
       </section>
 
       <section id="perguntas" aria-labelledby="h-faq" className="scroll-mt-20 bg-white">
-        <div className="wrap grid gap-10 py-16 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+        <div className="wrap grid gap-10 border-t border-line py-16 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
           <h2 id="h-faq" className="text-[32px] font-extrabold leading-[1.05] sm:text-[40px]">Perguntas frequentes</h2>
           <div className="border-t border-line">
             {faq.map((q) => (

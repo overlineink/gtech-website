@@ -41,14 +41,13 @@ export function PlansSection({ plans, initialSegment }: { plans: PlanDTO[]; init
           </div>
         )}
 
-        <p className="sr-only" aria-live="polite">{list.length} planos {seg === 'residential' ? 'para casa' : 'para empresas'}{rec >= 0 && list[rec] ? `; indicado: ${list[rec].name}` : ''}</p>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4" aria-live="polite">
           {list.map((p, i) => {
             const isRec = i === rec;
             const proposal = p.priceKz == null;
             const href = proposal ? `/suporte?categoria=${encodeURIComponent('Proposta empresarial')}` : `/instalacao?plano=${p.slug}`;
             return (
-              <article key={p.slug} className={`relative grid items-center gap-6 rounded-2xl border bg-white p-6 sm:p-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)_auto] ${isRec ? 'border-2 border-brand shadow-[0_16px_40px_rgba(31,79,216,.12)]' : 'border-line'}`}>
+              <article key={p.slug} className={`relative grid items-center gap-6 rounded-2xl border bg-white p-6 sm:p-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)_auto] ${isRec ? 'border-ink border-2' : 'border-line'}`}>
                 {isRec && <span className="absolute -top-3.5 left-6 rounded-full bg-cyan px-3 py-1 text-xs font-bold uppercase tracking-wide text-ink">Indicado para si</span>}
                 <div className="flex flex-col gap-1">
                   <h3 className="font-display text-xl font-bold">{p.name}</h3>
@@ -57,12 +56,12 @@ export function PlansSection({ plans, initialSegment }: { plans: PlanDTO[]; init
                   ) : (
                     <p className="flex items-baseline gap-1.5 font-display">
                       {p.pricePrefix && <span className="text-sm text-muted">{p.pricePrefix}</span>}
-                      <span className={`tnum text-[44px] font-extrabold leading-none tracking-tight ${isRec ? 'bg-gradient-to-r from-brand to-violet bg-clip-text text-transparent' : ''}`}>{num(p.priceKz!)}</span>
+                      <span className="text-[44px] font-extrabold leading-none tracking-tight">{num(p.priceKz!)}</span>
                       <span className="text-sm font-semibold text-muted">Kz/mês</span>
                     </p>
                   )}
                 </div>
-                <dl className="grid grid-cols-2 gap-4 border-line sm:grid-cols-3 md:border-l md:pl-8">
+                <dl className="grid grid-cols-3 gap-4 border-line md:border-l md:pl-8">
                   <div className="flex flex-col gap-1">
                     <dt className="kicker text-[11px] text-brand">Velocidade</dt>
                     <dd className="font-display text-[22px] font-bold leading-tight">{p.downloadMbps ? <>{p.downloadMbps} <span className="text-sm font-semibold">Mbps</span></> : 'À medida'}</dd>
@@ -71,14 +70,14 @@ export function PlansSection({ plans, initialSegment }: { plans: PlanDTO[]; init
                     <dt className="kicker text-[11px] text-violet">Ideal para</dt>
                     <dd className="text-[15px] font-semibold leading-snug">{p.audience}</dd>
                   </div>
-                  <div className="col-span-2 flex flex-col gap-1 sm:col-span-1">
+                  <div className="flex flex-col gap-1">
                     <dt className="kicker text-[11px] text-[#0B7F99]">Inclui</dt>
                     <dd className="text-[15px] leading-snug text-ink-2">{p.features[1] ?? p.features[0]}</dd>
                   </div>
                 </dl>
                 <div className="flex flex-col gap-2 md:w-[190px]">
                   <Link href={href} className={isRec ? 'btn-primary' : 'btn-dark-outline'}>{proposal ? 'Pedir proposta' : 'Quero este'}</Link>
-                  <a href={company.phone24h.href} className="flex min-h-11 items-center justify-center gap-1.5 text-sm font-semibold text-ink hover:text-brand"><Icon name="phone" size={15} />Ligar {company.phone24h.label}</a>
+                  <a href={company.whatsapp.href} className="flex min-h-11 items-center justify-center gap-1.5 text-sm font-semibold text-ink hover:text-brand"><Icon name="phone" size={15} />Liguem-me</a>
                 </div>
               </article>
             );

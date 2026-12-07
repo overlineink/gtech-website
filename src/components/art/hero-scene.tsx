@@ -44,21 +44,16 @@ export function HeroScene({ className = '' }: { className?: string }) {
         <path d="M402.5 87.9 A116 116 0 0 0 444.6 203.4" strokeWidth="7" opacity=".5" />
       </g>
 
-      {/* imbondeiro: tronco em garrafa, ramos finos e quase nus */}
+      {/* imbondeiro */}
       <g fill="#0A1240">
-        <path d="M52 362 C40 320 38 280 50 246 C58 224 66 212 74 200 L118 200 C126 212 134 224 142 246 C154 280 152 320 140 362z" />
-      </g>
-      <g fill="none" stroke="#0A1240" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M80 204 C72 180 60 168 44 160 M60 172 C52 156 40 150 26 150 M44 160 C38 148 36 136 40 124" strokeWidth="9" />
-        <path d="M92 202 C90 176 92 156 100 138 M100 138 C96 124 88 116 78 110 M100 138 C108 124 118 118 130 116" strokeWidth="8" />
-        <path d="M112 204 C126 184 142 176 160 172 M140 180 C150 164 164 156 180 154 M160 172 C170 174 182 182 190 192" strokeWidth="8" />
-        <path d="M26 150 l-10 -6 M40 124 l-4 -12 M78 110 l-10 -4 M130 116 l8 -8 M180 154 l12 -4 M190 192 l10 2" strokeWidth="5" />
+        <path d="M70 360 C78 300 74 250 66 214 C60 190 70 180 84 186 C96 192 104 186 112 176 C120 166 136 170 136 184 C136 196 124 204 126 226 C130 270 132 320 142 360z" />
+        <path d="M72 200 C58 180 40 176 26 168 M80 192 C78 170 66 150 70 132 M112 180 C120 160 134 150 150 146 M126 192 C146 186 166 190 180 180" stroke="#0A1240" strokeWidth="9" strokeLinecap="round" fill="none" />
       </g>
       <g fill="#0A1240">
-        <ellipse cx="34" cy="140" rx="16" ry="7" />
-        <ellipse cx="78" cy="104" rx="15" ry="6" />
-        <ellipse cx="134" cy="110" rx="14" ry="6" />
-        <ellipse cx="186" cy="150" rx="15" ry="6" />
+        <ellipse cx="26" cy="160" rx="26" ry="15" />
+        <ellipse cx="70" cy="124" rx="30" ry="17" />
+        <ellipse cx="152" cy="138" rx="30" ry="16" />
+        <ellipse cx="186" cy="172" rx="24" ry="13" />
       </g>
 
       {/* casa grande com antena */}
