@@ -22,7 +22,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...posts.filter(visible).map((d) => ({ url: absolute(`/noticias/${d.slug}`), lastModified: new Date(d.updatedAt), changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...zones.map((z) => ({ url: absolute(`/cobertura/${z.slug}`), lastModified: now, changeFrequency: 'weekly' as const, priority: z.status === 'available' ? 0.9 : 0.6 })),
     { url: absolute('/instalacao'), lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: absolute('/estado'), lastModified: now, changeFrequency: 'hourly', priority: 0.7 },
-    { url: absolute('/suporte'), lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
   ];
 }

@@ -21,7 +21,7 @@ function Restart({ go }: { go: (s: Step) => void }) {
 }
 
 /** Diagnóstico em 3 perguntas: luz → luzes do router → falha na zona. */
-export function Diagnostic({ zoneNotice, upsellPrice, eyebrow = 'Diagnóstico rápido', title = 'Está sem internet? Vamos ver em 3 perguntas.' }: { zoneNotice: string | null; upsellPrice: string; eyebrow?: string; title?: string }) {
+export function Diagnostic({ zoneNotice, upsellPrice, eyebrow = 'Diagnóstico rápido', title = 'Está sem internet? Vamos ver em 3 perguntas.', helpHref }: { zoneNotice: string | null; upsellPrice: string; eyebrow?: string; title?: string; helpHref: string }) {
   const [step, setStep] = useState<Step>('light');
   const ref = useRef<HTMLDivElement>(null);
   const first = useRef(true);
@@ -49,13 +49,13 @@ export function Diagnostic({ zoneNotice, upsellPrice, eyebrow = 'Diagnóstico r�
         {step === 'reboot' && (
           <div className="flex flex-col gap-3">
             <p className="text-lg">Desligue o router da corrente 30 segundos e volte a ligar. Confirme que o cabo da antena (PoE) está bem encaixado. Se só um aparelho falha, desligue e ligue o Wi-Fi desse aparelho.</p>
-            <div className="flex flex-wrap gap-2.5"><Link href="/suporte?categoria=Sem%20internet" className="btn-light">Continua sem internet: abrir ticket</Link><Restart go={go} /></div>
+            <div className="flex flex-wrap gap-2.5"><a href={helpHref} className="btn-light">Continua sem internet: falar no WhatsApp</a><Restart go={go} /></div>
           </div>
         )}
         {step === 'zone' && (
           <div className="flex flex-col gap-3">
             <p className="text-lg">O seu equipamento parece bem. Pode haver uma falha na sua zona.{zoneNotice ? ` Neste momento: ${zoneNotice}.` : ' Neste momento não há falhas conhecidas.'}</p>
-            <div className="flex flex-wrap gap-2.5"><Link href="/estado" className="btn-light">Ver estado da rede</Link><Link href="/suporte?categoria=Sem%20internet" className="btn-ghost-light">Abrir ticket</Link><Restart go={go} /></div>
+            <div className="flex flex-wrap gap-2.5"><a href={helpHref} className="btn-light">Falar connosco no WhatsApp</a><Restart go={go} /></div>
           </div>
         )}
       </div>

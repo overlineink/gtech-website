@@ -6,10 +6,11 @@ import { Diagnostic } from '@/components/home/diagnostic';
 import { PlansSection } from '@/components/home/plans-section';
 import { Icon, isIconName, type IconName } from '@/components/icons';
 import { getCatalog } from '@/lib/catalog';
-import { getPlans, getPosts, getCategories, getSettings, mediaUrl } from '@/lib/cms';
+import { contacts, getPlans, getPosts, getCategories, getSettings, mediaUrl } from '@/lib/cms';
 import { formatDate } from '@/lib/format';
 import { STATE_LABEL, getStatusSummary } from '@/lib/status';
 import { WaitlistForm } from './waitlist-form';
+import { CoverageMapReal } from '@/components/coverage-map-real';
 
 type Block = NonNullable<Page['layout']>[number];
 type Of<T extends Block['blockType']> = Extract<Block, { blockType: T }>;
@@ -64,12 +65,12 @@ function QuickLinks({ b }: { b: Of<'quickLinks'> }) {
 }
 
 async function DiagnosticPay({ b }: { b: Of<'diagnosticPay'> }) {
-  const status = await getStatusSummary();
+  const [status, st] = await Promise.all([getStatusSummary(), getSettings()]);
   const first = status.active[0];
   const zoneNotice = first ? `${STATE_LABEL[first.severity].toLowerCase()} — ${first.serviceName}${first.zoneName ? ` em ${first.zoneName}` : ''}` : null;
   return (
     <section id="diagnostico" className="wrap grid scroll-mt-4 gap-4 pb-[72px] md:grid-cols-3">
-      <Diagnostic zoneNotice={zoneNotice} upsellPrice="[PREÇO]" eyebrow={b.eyebrow ?? undefined} title={b.title ?? undefined} />
+      <Diagnostic zoneNotice={zoneNotice} upsellPrice="[PREÇO]" helpHref={contacts(st).whatsapp.href} eyebrow={b.eyebrow ?? undefined} title={b.title ?? undefined} />
       {b.pay?.title && (
         <Link href={b.pay.href || '/cliente'} className="card flex min-h-[220px] flex-col justify-between gap-4 p-7 text-ink hover:text-ink">
           <span className="font-display text-2xl font-semibold">{b.pay.title}</span>
@@ -112,7 +113,8 @@ function OfferBanner({ b }: { b: Of<'offerBanner'> }) {
   );
 }
 
-function Help({ b }: { b: Of<'help'> }) {
+async function Help({ b }: { b: Of<'help'> }) {
+  const wa = contacts(await getSettings()).whatsapp.href;
   return (
     <section id="contactos" className="wrap flex flex-col gap-10 py-[72px]">
       <div className="flex flex-col gap-2">
@@ -128,7 +130,7 @@ function Help({ b }: { b: Of<'help'> }) {
           <div className="flex flex-col gap-3">
             <Bubble name="headset" />
             <span className="font-display text-lg font-semibold">{b.callback.title}</span>
-            <Link href="/suporte" className="btn-primary self-start"><Icon name="phone" size={16} strokeWidth={2} />{b.callback.button || 'Liguem-me'}</Link>
+            <a href={wa} className="btn-primary self-start"><Icon name="phone" size={16} strokeWidth={2} />{b.callback.button || 'Liguem-me'}</a>
             {b.callback.note && <span className="text-sm text-muted">{b.callback.note}</span>}
           </div>
         )}
@@ -154,21 +156,25 @@ async function CoverageHero({ b }: { b: Of<'coverageHero'> }) {
 const STATUS_CHIP = { available: ['Disponível', 'bg-ok-bg text-ok-fg'], expanding: ['Sob consulta', 'bg-warn-bg text-warn-fg'], soon: ['Brevemente', 'bg-mnt-bg text-ink-2'] } as const;
 
 async function CoverageMap({ b }: { b: Of<'coverageMap'> }) {
-  const [{ zones }, status] = await Promise.all([getCatalog(), getStatusSummary()]);
+  const { zones } = await getCatalog();
   const ref = typeof b.zone === 'object' && b.zone ? b.zone.slug : null;
   const z = zones.find((x) => x.slug === ref) ?? zones.find((x) => x.status === 'available') ?? zones[0];
   if (!z) return null;
   const [label, cls] = STATUS_CHIP[z.status];
-  const rows: [string, string][] = [['Tecnologia', z.technology], ['Velocidade máxima', z.maxSpeed ?? '—'], ['Prazo de instalação', z.installEta], ...(b.installNote ? [['Instalação', b.installNote] as [string, string]] : []), ['Estado agora', status.overall === 'ok' ? 'Normal' : `${status.text} · ver estado`]];
+  const rows: [string, string][] = [['Tecnologia', z.technology], ['Velocidade máxima', z.maxSpeed ?? '—'], ['Prazo de instalação', z.installEta], ...(b.installNote ? [['Instalação', b.installNote] as [string, string]] : [])];
   return (
     <section className="wrap grid gap-5 pb-20 lg:grid-cols-[1.8fr_1fr]">
-      <figure className="overflow-hidden rounded-[28px] bg-[#EEF1F5]">
-        <img src="/maps/cacuaco.svg" alt={`Mapa da área de cobertura em ${z.name}`} className="h-auto w-full" />
+      <figure className="relative isolate overflow-hidden rounded-[28px] bg-[#EEF1F5]">
+        <CoverageMapReal zoneName={z.name} />
+        <figcaption className="pointer-events-none absolute bottom-4 left-4 z-[500] flex flex-col gap-1 rounded-xl bg-white/95 px-3 py-2 text-xs text-ink-2 shadow-sm">
+          <span className="flex items-center gap-2"><span className="h-3 w-4 rounded-sm border-2 border-[#1D3FA8] bg-[#1D3FA8]/15" />Área de cobertura geral — município de {z.name}</span>
+          <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-ink" />Bairros de referência</span>
+        </figcaption>
       </figure>
       <div className="flex flex-col gap-1 rounded-[28px] bg-surface p-7">
         <div className="flex items-center justify-between gap-3 pb-3"><h2 className="text-[28px] font-semibold">{z.name}</h2><span className={`rounded-full px-3 py-1 text-xs font-semibold ${cls}`}>{label}</span></div>
         <dl className="flex flex-col">
-          {rows.map(([k, v]) => <div key={k} className="flex justify-between gap-4 border-t border-line py-3.5 text-[14px]"><dt className="text-muted">{k}</dt><dd className="text-right font-medium">{k === 'Estado agora' ? <Link href="/estado" className="text-ink">{v}</Link> : v}</dd></div>)}
+          {rows.map(([k, v]) => <div key={k} className="flex justify-between gap-4 border-t border-line py-3.5 text-[14px]"><dt className="text-muted">{k}</dt><dd className="text-right font-medium">{v}</dd></div>)}
         </dl>
         <Link href={`/instalacao?zona=${z.slug}`} className="btn-primary mt-auto">{b.ctaLabel || `Pedir instalação em ${z.name}`}</Link>
       </div>
@@ -288,7 +294,7 @@ async function NewsHero({ b }: { b: Of<'newsHero'> }) {
         <div className="flex flex-col gap-3 rounded-3xl bg-ink p-6 text-white">
           <span className="flex items-center gap-3 font-semibold"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ok-bar"><Icon name="chat" size={18} strokeWidth={2} /></span>{b.channel.title}</span>
           {b.channel.text && <p className="text-sm text-white/80">{b.channel.text}</p>}
-          <div className="flex flex-wrap gap-2.5"><a href={url} className="btn bg-ok-bar text-white hover:text-white">{b.channel.button || 'Seguir canal'}</a><Link href="/estado" className="btn-ghost-light">Alertas por SMS</Link></div>
+          <div className="flex flex-wrap gap-2.5"><a href={url} className="btn bg-ok-bar text-white hover:text-white">{b.channel.button || 'Seguir canal'}</a></div>
         </div>
       )}
     </section>

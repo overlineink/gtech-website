@@ -1,8 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
 import { getCampaign, getHeader, getSettings, mediaUrl } from '@/lib/cms';
-import { getStatusSummary } from '@/lib/status';
-import { Icon, WarnTriangle } from './icons';
+import { Icon } from './icons';
 import { MobileMenu } from './mobile-menu';
 
 export async function CampaignRibbon() {
@@ -20,8 +19,7 @@ export async function CampaignRibbon() {
 }
 
 export async function SiteHeader({ current }: { current?: string }) {
-  const [h, s, summary] = await Promise.all([getHeader(), getSettings(), getStatusSummary()]);
-  const ok = summary.overall === 'ok';
+  const [h, s] = await Promise.all([getHeader(), getSettings()]);
   const logo = mediaUrl(s.logo) ?? '/logo.png';
   const nav = h.nav ?? [];
   return (
@@ -35,10 +33,6 @@ export async function SiteHeader({ current }: { current?: string }) {
               <Link key={l.href + i} href={l.href} className={i === 0 ? 'border-b-2 border-ink py-2 font-semibold text-ink' : 'py-2 text-ink-2'}>{l.label}</Link>
             ))}
           </nav>
-          <Link href="/estado" className="flex items-center gap-1.5 text-ink-2">
-            {ok ? <span aria-hidden="true" className="h-2 w-2 rounded-full bg-ok-bar" /> : <WarnTriangle />}
-            {summary.text} · estado da rede
-          </Link>
         </div>
       </div>
       <header className="border-b border-line bg-white">

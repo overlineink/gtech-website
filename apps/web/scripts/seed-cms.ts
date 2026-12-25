@@ -38,22 +38,21 @@ await seedGlobal('site-settings', (g) => !g.phone, {
 
 await seedGlobal('header', (g) => !(g.nav as unknown[] | undefined)?.length, {
   topLinks: [L('Particulares', '/'), L('Sobre nós', '/sobre-nos')],
-  nav: [L('Planos', '/#planos'), L('Cobertura', '/cobertura'), L('Estado da rede', '/estado'), L('Suporte', '/suporte'), L('Notícias', '/noticias')],
+  nav: [L('Planos', '/#planos'), L('Cobertura', '/cobertura'), L('Notícias', '/noticias')],
   secondary: L('Área de Cliente', '/cliente'),
   primary: L('Pedir instalação', '/instalacao'),
   quickActions: [
     { ...L('Aderir', '/instalacao'), icon: 'wifi' },
     { ...L('WhatsApp', company.whatsapp.href), icon: 'chat' },
     { ...L('Cliente', '/cliente'), icon: 'user' },
-    { ...L('Ajuda', '/suporte'), icon: 'help' },
   ],
 });
 
 await seedGlobal('footer', (g) => !(g.columns as unknown[] | undefined)?.length, {
   description: 'Internet fixa para casas, a partir de Cacuaco, Luanda.',
   columns: [
-    { title: 'Internet', links: [L('Planos', '/#planos'), L('Cobertura', '/cobertura'), L('Estado da rede', '/estado'), L('Pedir instalação', '/instalacao')] },
-    { title: 'Apoio', links: [L('Suporte e tickets', '/suporte'), L('Área de Cliente', '/cliente'), L('Notícias', '/noticias'), L('Sobre nós', '/sobre-nos')] },
+    { title: 'Internet', links: [L('Planos', '/#planos'), L('Cobertura', '/cobertura'), L('Pedir instalação', '/instalacao')] },
+    { title: 'Apoio', links: [L('Área de Cliente', '/cliente'), L('Notícias', '/noticias'), L('Sobre nós', '/sobre-nos')] },
   ],
   legalLinks: [L('Termos do serviço', '/legal/termos'), L('Privacidade', '/legal/privacidade'), L('Livro de Reclamações', '/legal/reclamacoes')],
   paymentNote: 'Pagamentos: Multicaixa Express',
@@ -108,7 +107,7 @@ const PAGES: { title: string; slug: string; layout: Record<string, unknown>[]; m
         showLeadForm: true, buttonLabel: 'Reservar agora',
         bullets: [{ text: 'Instalação grátis (75 000 Kz)' }, { text: 'Fidelização de 6 meses' }, { text: 'Instalada em 24–48 h' }],
         offer: { kicker: 'Oferta de adesão', title: 'Instalação grátis', text: 'Poupa 75 000 Kz · fidelização de 6 meses' } },
-      { blockType: 'quickLinks', title: 'Olá. O que procura hoje?', links: [L('Estou sem internet', '/#diagnostico'), L('Pagar fatura', '/cliente'), L('Pedir instalação', '/instalacao'), L('Abrir ou acompanhar ticket', '/suporte'), L('Ver zonas de cobertura', '/cobertura'), L('Escolher plano', '/#planos')] },
+      { blockType: 'quickLinks', title: 'Olá. O que procura hoje?', links: [L('Estou sem internet', '/#diagnostico'), L('Pagar fatura', '/cliente'), L('Pedir instalação', '/instalacao'), L('Ver zonas de cobertura', '/cobertura'), L('Escolher plano', '/#planos')] },
       { blockType: 'diagnosticPay', eyebrow: 'Diagnóstico rápido', title: 'Está sem internet? Vamos ver em 3 perguntas.', pay: { title: 'Pague a fatura com Multicaixa Express', text: 'Ou por referência Multicaixa. Sem filas, na Área de Cliente.', label: 'Pagar fatura →', href: '/cliente' } },
       { blockType: 'plans', title: 'Planos de internet', showRecommender: true, note: 'Preços [com IVA — confirmar]. Velocidades máximas; a velocidade real depende da zona e da tecnologia. Pagamento por Multicaixa Express ou referência Multicaixa.' },
       { blockType: 'offerBanner', eyebrow: '🥂 Bónus de fim de ano · apenas para clientes existentes', title: 'Suba o seu plano: mais dados já hoje e +15 dias livres em janeiro.',
@@ -117,7 +116,7 @@ const PAGES: { title: string; slug: string; layout: Record<string, unknown>[]; m
         note: 'Válido para mudanças de plano até [31 de dezembro]. Os 15 dias livres são creditados em janeiro na Área de Cliente. [Condições finais a confirmar.]' },
       { blockType: 'help', title: 'Fale connosco', subtitle: 'Estamos aqui para ajudar — antes, durante e depois da adesão.',
         items: [{ icon: 'devices', title: 'Encontre o plano para si', text: 'Não sabe que plano escolher? Respondemos a duas perguntas e indicamos o plano certo para a sua casa.', href: '/#planos' },
-          { icon: 'help', title: 'Tire todas as dúvidas', text: 'No Suporte respondemos às perguntas mais frequentes e acompanhamos os seus pedidos e tickets.', href: '/suporte' }],
+          { icon: 'help', title: 'Tire todas as dúvidas', text: 'Fale connosco por WhatsApp ou telefone, 24 horas por dia.', href: company.whatsapp.href }],
         callback: { enabled: true, title: 'Quero ser contactado pela G Tecnologia', button: 'Liguem-me grátis', note: 'Deixe o seu número e um técnico liga-lhe em [até 2 horas].' } },
     ],
   },
@@ -137,7 +136,7 @@ const PAGES: { title: string; slug: string; layout: Record<string, unknown>[]; m
     layout: [
       { blockType: 'aboutHero', eyebrow: 'Sobre nós', title: 'Somos de Cacuaco. E é daqui que ligamos as pessoas.', text: 'A G Tecnologia nasceu para levar internet estável às casas de Cacuaco. Somos uma equipa pequena: conhecemos as ruas, atendemos o telefone e respondemos pelo que instalamos.' },
       { blockType: 'facts', items: [{ value: '[2024]', label: 'ano de fundação' }, { value: '24–48 h', label: 'da adesão à instalação' }, { value: '24 h', label: 'de apoio, todos os dias' }, { value: 'Cacuaco', label: 'onde tudo começou' }] },
-      { blockType: 'offerings', title: 'O que fazemos', cards: [{ icon: 'wifi', eyebrow: 'Particulares', title: 'Internet fixa para casa', text: 'Internet por antena, instalada pelos nossos técnicos e acompanhada com o estado da rede à vista.', bullets: [{ text: 'Planos de 6 a 28 Mbps' }, { text: 'Instalação em 24–48 h' }, { text: 'Pagamento por Multicaixa Express' }], ctaLabel: 'Ver planos', ctaHref: '/#planos' }] },
+      { blockType: 'offerings', title: 'O que fazemos', cards: [{ icon: 'wifi', eyebrow: 'Particulares', title: 'Internet fixa para casa', text: 'Internet por antena, instalada pelos nossos técnicos, com apoio 24 horas.', bullets: [{ text: 'Planos de 6 a 28 Mbps' }, { text: 'Instalação em 24–48 h' }, { text: 'Pagamento por Multicaixa Express' }], ctaLabel: 'Ver planos', ctaHref: '/#planos' }] },
       { blockType: 'iconGrid', title: 'Quem está do outro lado', subtitle: 'Uma equipa pequena, com nomes e caras.', style: 'cards', items: [
         { icon: 'wrench', title: 'Técnicos de campo', text: 'Instalam, alinham as antenas e resolvem avarias em casa dos clientes, em Cacuaco.' },
         { icon: 'file', title: 'Área financeira e administrativa', text: 'Adesões, faturação, pagamentos e contratos — uma só equipa, para respostas rápidas.' },
@@ -145,10 +144,10 @@ const PAGES: { title: string; slug: string; layout: Record<string, unknown>[]; m
       { blockType: 'iconGrid', title: 'Como trabalhamos', style: 'plain', items: [
         { icon: 'pin', title: 'Perto de si', text: 'Técnicos que conhecem o bairro e chegam depressa.' },
         { icon: 'tag', title: 'Preço claro', text: 'O preço que vê é o que paga. Sem letras pequenas.' },
-        { icon: 'eye', title: 'Rede à vista', text: 'Mostramos o estado da rede e cada incidente em tempo real.' },
+        { icon: 'eye', title: 'Avisos a tempo', text: 'Avisamos as manutenções programadas nas Notícias e no canal de WhatsApp.' },
         { icon: 'zap', title: 'Resposta rápida', text: 'Apoio 24 h por WhatsApp e telefone.' }] },
       { blockType: 'trust', items: [{ text: 'Empresa registada em Angola · NIF {nif}' }, { text: 'Licença INACOM nº {inacom}' }, { text: 'Pagamentos seguros com Multicaixa Express' }] },
-      { blockType: 'ctaBand', title: 'Venha fazer parte da rede.', text: 'Instalação grátis em Cacuaco, com fidelização de 6 meses.', buttons: [L('Aderir agora', '/instalacao'), L('Falar connosco', '/suporte')] },
+      { blockType: 'ctaBand', title: 'Venha fazer parte da rede.', text: 'Instalação grátis em Cacuaco, com fidelização de 6 meses.', buttons: [L('Aderir agora', '/instalacao'), L('Falar connosco', company.whatsapp.href)] },
     ],
   },
   {

@@ -10,13 +10,14 @@ export async function SiteFooter() {
   return (
     <footer className="border-t border-line bg-surface">
       <div className="wrap flex flex-col gap-10 pb-28 pt-14 md:pb-10">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(auto-fit,minmax(150px,1fr))]">
+        <div className="flex flex-col gap-10 md:flex-row md:justify-between">
           <div className="flex flex-col gap-3 text-[13px] text-muted">
             <img src={logo} alt={s.name} className="h-10 w-auto self-start" />
             {f.description && <p className="max-w-[300px] text-sm text-ink-2">{f.description}</p>}
             {s.address && <p>{s.address}</p>}
             {s.hours && <p>{s.hours}</p>}
           </div>
+          <div className="flex flex-wrap gap-x-16 gap-y-8">
           {(f.columns ?? []).map((col) => (
             <nav key={col.title} aria-label={col.title} className="flex flex-col gap-2.5 text-sm">
               <b className="eyebrow text-[11px] text-ink">{col.title.toUpperCase()}</b>
@@ -28,6 +29,7 @@ export async function SiteFooter() {
             {c.phone.label && <a href={c.phone.href} className="text-ink-2 hover:text-ink">{c.phone.label} · 24 h</a>}
             {c.whatsapp.label && <a href={c.whatsapp.href} className="text-ink-2 hover:text-ink">WhatsApp</a>}
             {c.email.label && <a href={c.email.href} className="text-ink-2 hover:text-ink">{c.email.label}</a>}
+          </div>
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5 text-[13px] text-muted">
