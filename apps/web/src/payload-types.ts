@@ -700,6 +700,7 @@ export interface Plan {
 export interface User {
   id: number;
   name: string;
+  envPasswordHash?: string | null;
   role: 'admin' | 'editor' | 'news' | 'sales';
   updatedAt: string;
   createdAt: string;
@@ -1350,6 +1351,7 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  envPasswordHash?: T;
   role?: T;
   updatedAt?: T;
   createdAt?: T;

@@ -15,6 +15,8 @@ export const Users: CollectionConfig = {
   },
   fields: [
     { name: 'name', type: 'text', label: 'Nome', required: true },
+    // Marca qual ADMIN_PASSWORD (da Vercel) já foi aplicada a esta conta; nunca é mostrada nem devolvida pela API.
+    { name: 'envPasswordHash', type: 'text', hidden: true, access: { read: () => false, update: () => false, create: () => false } },
     {
       name: 'role', type: 'select', label: 'Perfil', required: true, defaultValue: 'editor', saveToJWT: true,
       access: { update: allowField('admin'), create: allowField('admin') },

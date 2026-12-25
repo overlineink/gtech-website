@@ -3,6 +3,7 @@
  * Textos das páginas aprovadas no Figma. Tudo entre [ ] fica por confirmar com a G Tecnologia.
  */
 import 'dotenv/config';
+import { createHash } from 'node:crypto';
 import { getPayload } from 'payload';
 import config from '../src/payload.config';
 import * as data from '../data/seed-data';
@@ -13,10 +14,20 @@ const log = (m: string) => console.log(`[cms] ${m}`);
 const L = (label: string, href: string) => ({ label, href });
 
 /* ---------- Primeiro administrador (a partir das variáveis de ambiente) ---------- */
-const users = await payload.count({ collection: 'users' });
-if (users.totalDocs === 0 && process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
-  await payload.create({ collection: 'users', data: { email: process.env.ADMIN_EMAIL.toLowerCase(), password: process.env.ADMIN_PASSWORD, name: 'Administrador', role: 'admin' } });
-  log(`administrador criado: ${process.env.ADMIN_EMAIL}`);
+// Quando ADMIN_PASSWORD muda na Vercel, a nova palavra-passe é aplicada UMA vez a essa conta.
+// Mudanças feitas depois no próprio CMS mantêm-se até a variável voltar a mudar.
+if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+  const email = process.env.ADMIN_EMAIL.toLowerCase();
+  const envHash = createHash('sha256').update(`${email}:${process.env.ADMIN_PASSWORD}`).digest('hex');
+  const found = await payload.find({ collection: 'users', where: { email: { equals: email } }, limit: 1, overrideAccess: true, showHiddenFields: true });
+  const user = found.docs[0] as { id: number; envPasswordHash?: string | null } | undefined;
+  if (!user && (await payload.count({ collection: 'users' })).totalDocs === 0) {
+    await payload.create({ collection: 'users', data: { email, password: process.env.ADMIN_PASSWORD, name: 'Administrador', role: 'admin', envPasswordHash: envHash } as never, overrideAccess: true });
+    log(`administrador criado: ${email}`);
+  } else if (user && user.envPasswordHash !== envHash) {
+    await payload.update({ collection: 'users', id: user.id, data: { password: process.env.ADMIN_PASSWORD, envPasswordHash: envHash, loginAttempts: 0, lockUntil: null } as never, overrideAccess: true });
+    log(`palavra-passe do administrador atualizada a partir de ADMIN_PASSWORD: ${email}`);
+  }
 }
 
 /* ---------- Globais (só se ainda estiverem vazios) ---------- */
