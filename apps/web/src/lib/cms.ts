@@ -8,8 +8,10 @@ import { CMS_TAG } from '@/payload/hooks/revalidate';
 
 export const payload = () => getPayload({ config });
 
+// A chave inclui a versão do deploy: um deploy novo (com migrações de conteúdo) nunca lê cache antiga.
+const BUILD = process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? 'local';
 const cached = <A extends unknown[], R>(key: string, fn: (...a: A) => Promise<R>) =>
-  unstable_cache(fn, [key], { tags: [CMS_TAG], revalidate: 3600 });
+  unstable_cache(fn, [BUILD, key], { tags: [CMS_TAG], revalidate: 3600 });
 
 export const getSettings = cached('settings', async () => (await payload()).findGlobal({ slug: 'site-settings', depth: 1 }) as Promise<SiteSetting>);
 export const getHeader = cached('header', async () => (await payload()).findGlobal({ slug: 'header' }) as Promise<Header>);
