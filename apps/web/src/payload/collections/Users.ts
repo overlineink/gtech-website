@@ -1,11 +1,11 @@
 import type { CollectionConfig } from 'payload';
-import { allow, allowField } from '../access';
+import { allow, allowField, hiddenUnless } from '../access';
 
 export const Users: CollectionConfig = {
   slug: 'users',
   labels: { singular: 'Membro', plural: 'Equipa e permissões' },
   auth: { tokenExpiration: 60 * 60 * 12 },
-  admin: { useAsTitle: 'name', defaultColumns: ['name', 'email', 'role'], group: 'Sistema' },
+  admin: { hideAPIURL: true, hidden: hiddenUnless('admin'), useAsTitle: 'name', defaultColumns: ['name', 'email', 'role'], group: 'Sistema' },
   access: {
     read: ({ req }) => (req.user ? (req.user.role === 'admin' ? true : { id: { equals: req.user.id } }) : false),
     create: allow('admin'),

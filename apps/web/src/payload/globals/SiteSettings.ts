@@ -1,11 +1,11 @@
 import type { GlobalConfig } from 'payload';
-import { allow, anyone } from '../access';
+import { allow, anyone, hiddenUnless } from '../access';
 import { afterChangeRevalidate } from '../hooks/revalidate';
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Definições e SEO',
-  admin: { group: 'Sistema' },
+  admin: { hideAPIURL: true, hidden: hiddenUnless('admin'), group: 'Sistema' },
   access: { read: anyone, update: allow('admin') },
   hooks: { afterChange: [afterChangeRevalidate] },
   fields: [

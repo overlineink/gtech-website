@@ -1,12 +1,12 @@
 import type { CollectionConfig } from 'payload';
-import { allow, publishedOrSignedIn } from '../access';
+import { allow, publishedOrSignedIn, hiddenUnless } from '../access';
 import { iconField } from '../fields/link';
 import { afterChangeRevalidate } from '../hooks/revalidate';
 
 export const Posts: CollectionConfig = {
   slug: 'posts',
   labels: { singular: 'Notícia', plural: 'Notícias' },
-  admin: { useAsTitle: 'title', defaultColumns: ['title', 'category', '_status', 'publishedAt'], group: 'Notícias' },
+  admin: { hideAPIURL: true, hidden: hiddenUnless('admin', 'editor', 'news'), useAsTitle: 'title', defaultColumns: ['title', 'category', '_status', 'publishedAt'], group: 'Conteúdo' },
   versions: { drafts: { schedulePublish: true }, maxPerDoc: 20 },
   access: { read: publishedOrSignedIn, create: allow('admin', 'editor', 'news'), update: allow('admin', 'editor', 'news'), delete: allow('admin', 'editor', 'news') },
   hooks: { afterChange: [afterChangeRevalidate] },

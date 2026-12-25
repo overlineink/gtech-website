@@ -1,12 +1,12 @@
 import type { GlobalConfig } from 'payload';
-import { allow, anyone } from '../access';
+import { allow, anyone, hiddenUnless } from '../access';
 import { linkFields } from '../fields/link';
 import { afterChangeRevalidate } from '../hooks/revalidate';
 
 export const Campaign: GlobalConfig = {
   slug: 'campaign',
   label: 'Faixa da campanha',
-  admin: { group: 'Planos e campanha' },
+  admin: { hideAPIURL: true, hidden: hiddenUnless('admin', 'editor'), group: 'Conteúdo' },
   access: { read: anyone, update: allow('admin', 'editor') },
   hooks: { afterChange: [afterChangeRevalidate] },
   fields: [

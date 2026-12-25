@@ -8,7 +8,7 @@ import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob';
 import { pt } from '@payloadcms/translations/languages/pt';
 import { buildConfig } from 'payload';
 import sharp from 'sharp';
-import { allow, anyone } from './payload/access';
+import { allow, anyone, hiddenUnless } from './payload/access';
 import { Categories } from './payload/collections/Categories';
 import { Media } from './payload/collections/Media';
 import { Pages } from './payload/collections/Pages';
@@ -36,6 +36,11 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
     components: {
       graphics: { Logo: '/payload/admin/Logo#Logo', Icon: '/payload/admin/Logo#Icon' },
+      beforeNavLinks: ['/payload/admin/NavExtra#default'],
+      views: {
+        dashboard: { Component: '/payload/admin/Dashboard#default' },
+        pedidos: { Component: '/payload/admin/Pedidos#default', path: '/pedidos', meta: { title: 'Pedidos' } },
+      },
     },
     dateFormat: 'd MMM yyyy, HH:mm',
   },
@@ -71,7 +76,7 @@ export default buildConfig({
       collections: ['pages', 'posts'],
       overrides: {
         labels: { singular: 'Redirecionamento', plural: 'Redirecionamentos' },
-        admin: { group: 'Sistema' },
+        admin: { group: 'Sistema', hidden: hiddenUnless('admin') },
         access: { read: anyone, create: allow('admin'), update: allow('admin'), delete: allow('admin') },
         hooks: { afterChange: [afterChangeRevalidate] },
       },

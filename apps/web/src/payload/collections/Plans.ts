@@ -1,12 +1,12 @@
 import type { CollectionConfig } from 'payload';
-import { allow, anyone } from '../access';
+import { allow, anyone, hiddenUnless } from '../access';
 import { afterChangeRevalidate } from '../hooks/revalidate';
 import { syncPlan, unsyncPlan } from '../hooks/sync-ops';
 
 export const Plans: CollectionConfig = {
   slug: 'plans',
   labels: { singular: 'Plano', plural: 'Planos' },
-  admin: { useAsTitle: 'name', defaultColumns: ['name', 'downloadMbps', 'priceKz', 'active'], group: 'Planos e campanha' },
+  admin: { hideAPIURL: true, baseFilter: () => ({ segment: { equals: 'residential' } }), hidden: hiddenUnless('admin', 'editor', 'sales'), useAsTitle: 'name', defaultColumns: ['name', 'downloadMbps', 'priceKz', 'active'], group: 'Conteúdo' },
   access: { read: anyone, create: allow('admin', 'editor'), update: allow('admin', 'editor'), delete: allow('admin') },
   hooks: { afterChange: [syncPlan, afterChangeRevalidate], afterDelete: [unsyncPlan, afterChangeRevalidate] },
   defaultSort: 'sortOrder',

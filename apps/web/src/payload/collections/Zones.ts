@@ -1,12 +1,12 @@
 import type { CollectionConfig } from 'payload';
-import { allow, anyone } from '../access';
+import { allow, anyone, hiddenUnless } from '../access';
 import { afterChangeRevalidate } from '../hooks/revalidate';
 import { syncZone } from '../hooks/sync-ops';
 
 export const Zones: CollectionConfig = {
   slug: 'zones',
   labels: { singular: 'Zona', plural: 'Cobertura' },
-  admin: { useAsTitle: 'name', defaultColumns: ['name', 'status', 'installEta'], group: 'Conteúdo' },
+  admin: { hideAPIURL: true, hidden: hiddenUnless('admin', 'editor', 'sales'), useAsTitle: 'name', defaultColumns: ['name', 'status', 'installEta'], group: 'Conteúdo' },
   access: { read: anyone, create: allow('admin', 'editor'), update: allow('admin', 'editor'), delete: allow('admin') },
   hooks: { afterChange: [syncZone, afterChangeRevalidate] },
   defaultSort: 'sortOrder',
