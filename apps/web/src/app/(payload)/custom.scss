@@ -1,0 +1,10 @@
+/* Painel G Tecnologia: claro, plano, 60-30-10 (branco · cinzento claro e texto escuro · ciano só na ação principal). */
+:root {
+  --font-body: 'Inter', system-ui, sans-serif;
+  --style-radius-s: 6px;
+  --style-radius-m: 8px;
+  --style-radius-l: 12px;
+}
+.btn--style-primary { background-color: #19C3E6 !important; color: #0B0D14 !important; }
+.btn--style-primary:hover { background-color: #12AFCF !important; }
+.nav { background: #FFFFFF; border-right: 1px solid #E6E8EE; }

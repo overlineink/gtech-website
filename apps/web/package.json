@@ -1,0 +1,59 @@
+{
+  "name": "@gtech/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:setup": "npm run db:migrate && npm run db:seed",
+    "vercel-build": "tsx scripts/migrate.ts && tsx scripts/seed.ts && payload migrate && tsx --conditions=react-server scripts/seed-cms.ts && next build",
+    "payload": "payload",
+    "generate": "payload generate:importmap && payload generate:types",
+    "db:seed-cms": "tsx --conditions=react-server scripts/seed-cms.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/lexend": "^5.3.0",
+    "@payloadcms/db-postgres": "^3.97.0",
+    "@payloadcms/next": "^3.97.0",
+    "@payloadcms/plugin-form-builder": "^3.97.0",
+    "@payloadcms/plugin-redirects": "^3.97.0",
+    "@payloadcms/plugin-seo": "^3.97.0",
+    "@payloadcms/richtext-lexical": "^3.97.0",
+    "@payloadcms/storage-vercel-blob": "^3.97.0",
+    "@payloadcms/ui": "^3.97.0",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "graphql": "^16.15.0",
+    "jose": "^6.3.0",
+    "next": "^16.5.0",
+    "payload": "^3.97.0",
+    "postgres": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
