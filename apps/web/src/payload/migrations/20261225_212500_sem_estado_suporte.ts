@@ -14,6 +14,8 @@ export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
   const wa = digits ? `https://wa.me/244${digits}` : '/#contactos';
 
   const header = await payload.findGlobal({ slug: 'header', req });
+  // Base de dados nova (ainda sem conteúdo): nada a limpar; o seed cria o conteúdo já sem estas ligações.
+  if (!header.primary?.href) return;
   await payload.updateGlobal({ slug: 'header', req, data: {
     topLinks: (header.topLinks ?? []).filter((l) => !GONE(l.href)),
     nav: (header.nav ?? []).filter((l) => !GONE(l.href)),
