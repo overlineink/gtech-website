@@ -1,13 +1,11 @@
 import { requireAdminPage } from '@/lib/admin-guard';
-import { asc, desc, eq } from 'drizzle-orm';
-import { updateZone } from '@/app/actions/admin';
+import { desc, eq } from 'drizzle-orm';
 import { db, schema as s } from '@/db';
 import { formatDate, formatPhone } from '@/lib/format';
 
 export default async function AdminZonas() {
   await requireAdminPage();
-  const [zones, alerts] = await Promise.all([
-    db.select().from(s.zones).orderBy(asc(s.zones.sortOrder)),
+  const [alerts] = await Promise.all([
     db.select({ a: s.coverageAlerts, zone: s.zones.name }).from(s.coverageAlerts).leftJoin(s.zones, eq(s.zones.id, s.coverageAlerts.zoneId)).orderBy(desc(s.coverageAlerts.createdAt)).limit(100),
   ]);
   return (
