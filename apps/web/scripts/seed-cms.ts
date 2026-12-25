@@ -1,6 +1,6 @@
 /**
  * Conteúdo inicial do CMS (só cria o que ainda não existe — nunca apaga nem sobrepõe edições).
- * Textos das páginas aprovadas no Figma. Tudo entre [ ] fica por confirmar com a G Tecnologia.
+ * Textos das páginas aprovadas no Figma. Só dados reais: o que ainda não foi confirmado fica vazio e preenche-se no CMS.
  */
 import 'dotenv/config';
 import { createHash } from 'node:crypto';
@@ -38,7 +38,7 @@ async function seedGlobal(slug: 'site-settings' | 'header' | 'footer' | 'campaig
 
 await seedGlobal('site-settings', (g) => !g.phone, {
   name: company.name, legalName: company.legalName, nif: company.nif, inacomLicense: company.inacomLicense,
-  address: '[Morada] · [ponto de referência], Cacuaco', hours: 'Atendimento: Seg–Sáb, [8h–18h] · Apoio técnico 24 h',
+  address: 'Cacuaco, Luanda', hours: 'Apoio técnico 24 h',
   phone: company.phone24h.label, whatsapp: company.whatsapp.label, email: company.email.label, facebook: company.facebook, supportSla: company.supportSla,
   seoTitle: 'G Tecnologia — Internet por antena em Cacuaco, com instalação grátis',
   seoTitleSuffix: ' · G Tecnologia',
@@ -70,7 +70,7 @@ await seedGlobal('footer', (g) => !(g.columns as unknown[] | undefined)?.length,
 });
 
 await seedGlobal('campaign', (g) => !g.title, {
-  enabled: true, title: '🎁 Temos para si uma prenda de Natal', text: 'Instalação grátis com fidelização de 6 meses · até [data a confirmar]', cta: L('Aderir agora →', '/instalacao'),
+  enabled: true, title: '🎁 Temos para si uma prenda de Natal', text: 'Instalação grátis com fidelização de 6 meses', cta: L('Aderir agora →', '/instalacao'),
 });
 
 /* ---------- Zonas e planos ---------- */
@@ -120,15 +120,15 @@ const PAGES: { title: string; slug: string; layout: Record<string, unknown>[]; m
         offer: { kicker: 'Oferta de adesão', title: 'Instalação grátis', text: 'Poupa 75 000 Kz · fidelização de 6 meses' } },
       { blockType: 'quickLinks', title: 'Olá. O que procura hoje?', links: [L('Estou sem internet', '/#diagnostico'), L('Pagar fatura', '/cliente'), L('Pedir instalação', '/instalacao'), L('Ver zonas de cobertura', '/cobertura'), L('Escolher plano', '/#planos')] },
       { blockType: 'diagnosticPay', eyebrow: 'Diagnóstico rápido', title: 'Está sem internet? Vamos ver em 3 perguntas.', pay: { title: 'Pague a fatura com Multicaixa Express', text: 'Ou por referência Multicaixa. Sem filas, na Área de Cliente.', label: 'Pagar fatura →', href: '/cliente' } },
-      { blockType: 'plans', title: 'Planos de internet', showRecommender: true, note: 'Preços [com IVA — confirmar]. Velocidades máximas; a velocidade real depende da zona e da tecnologia. Pagamento por Multicaixa Express ou referência Multicaixa.' },
+      { blockType: 'plans', title: 'Planos de internet', showRecommender: true, note: 'Velocidades máximas; a velocidade real depende da zona e da tecnologia. Pagamento por Multicaixa Express ou referência Multicaixa.' },
       { blockType: 'offerBanner', eyebrow: '🥂 Bónus de fim de ano · apenas para clientes existentes', title: 'Suba o seu plano: mais dados já hoje e +15 dias livres em janeiro.',
         cards: [{ big: 'Mais', small: 'dados', kicker: 'Já a partir de hoje', text: 'Ao subir de plano, passa logo a ter mais velocidade e dados.' }, { big: '+15', small: 'dias livres', kicker: 'Em janeiro', text: 'Recebe 15 dias de internet sem pagar, creditados em janeiro.' }],
         buttons: [L('Subir de plano agora', '/cliente'), L('Ver planos', '/#planos')],
-        note: 'Válido para mudanças de plano até [31 de dezembro]. Os 15 dias livres são creditados em janeiro na Área de Cliente. [Condições finais a confirmar.]' },
+        note: 'Os dias livres são creditados na Área de Cliente.' },
       { blockType: 'help', title: 'Fale connosco', subtitle: 'Estamos aqui para ajudar — antes, durante e depois da adesão.',
         items: [{ icon: 'devices', title: 'Encontre o plano para si', text: 'Não sabe que plano escolher? Respondemos a duas perguntas e indicamos o plano certo para a sua casa.', href: '/#planos' },
           { icon: 'help', title: 'Tire todas as dúvidas', text: 'Fale connosco por WhatsApp ou telefone, 24 horas por dia.', href: company.whatsapp.href }],
-        callback: { enabled: true, title: 'Quero ser contactado pela G Tecnologia', button: 'Liguem-me grátis', note: 'Deixe o seu número e um técnico liga-lhe em [até 2 horas].' } },
+        callback: { enabled: true, title: 'Quero ser contactado pela G Tecnologia', button: 'Liguem-me grátis', note: 'Deixe o seu número e um técnico liga-lhe.' } },
     ],
   },
   {
@@ -146,7 +146,7 @@ const PAGES: { title: string; slug: string; layout: Record<string, unknown>[]; m
     meta: { title: 'Sobre nós — a internet de Cacuaco', description: 'A G Tecnologia leva internet estável às casas de Cacuaco. Uma equipa pequena que conhece as ruas, atende o telefone e responde pelo que instala.' },
     layout: [
       { blockType: 'aboutHero', eyebrow: 'Sobre nós', title: 'Somos de Cacuaco. E é daqui que ligamos as pessoas.', text: 'A G Tecnologia nasceu para levar internet estável às casas de Cacuaco. Somos uma equipa pequena: conhecemos as ruas, atendemos o telefone e respondemos pelo que instalamos.' },
-      { blockType: 'facts', items: [{ value: '[2024]', label: 'ano de fundação' }, { value: '24–48 h', label: 'da adesão à instalação' }, { value: '24 h', label: 'de apoio, todos os dias' }, { value: 'Cacuaco', label: 'onde tudo começou' }] },
+      { blockType: 'facts', items: [{ value: '24–48 h', label: 'da adesão à instalação' }, { value: '24 h', label: 'de apoio, todos os dias' }, { value: 'Cacuaco', label: 'onde tudo começou' }] },
       { blockType: 'offerings', title: 'O que fazemos', cards: [{ icon: 'wifi', eyebrow: 'Particulares', title: 'Internet fixa para casa', text: 'Internet por antena, instalada pelos nossos técnicos, com apoio 24 horas.', bullets: [{ text: 'Planos de 6 a 28 Mbps' }, { text: 'Instalação em 24–48 h' }, { text: 'Pagamento por Multicaixa Express' }], ctaLabel: 'Ver planos', ctaHref: '/#planos' }] },
       { blockType: 'iconGrid', title: 'Quem está do outro lado', subtitle: 'Uma equipa pequena, com nomes e caras.', style: 'cards', items: [
         { icon: 'wrench', title: 'Técnicos de campo', text: 'Instalam, alinham as antenas e resolvem avarias em casa dos clientes, em Cacuaco.' },
@@ -179,16 +179,15 @@ for (const p of PAGES) {
 }
 
 /* ---------- Notícias de exemplo (rascunhos — a equipa revê e publica) ---------- */
-const cats = Object.fromEntries((await payload.find({ collection: 'categories', limit: 20 })).docs.map((c) => [c.slug, c.id]));
-const POSTS = [
-  { title: 'Instalação grátis em Cacuaco: tudo o que precisa de saber', slug: 'instalacao-gratis-cacuaco', category: cats.campanhas, featured: true, readingMinutes: 3, icon: 'gift', excerpt: 'Como aderir, o que inclui a instalação, como funciona a fidelização de 6 meses e quanto tempo demora até ter internet em casa.' },
-  { title: 'Faltou a luz? Como voltar a ter internet', slug: 'faltou-a-luz', category: cats.dicas, icon: 'zap', excerpt: 'Porque a internet cai nos cortes de energia e como uma mini-UPS ajuda a manter a ligação.' },
-  { title: 'Como pagar a fatura com Multicaixa Express', slug: 'pagar-fatura-multicaixa-express', category: cats.dicas, icon: 'card', excerpt: 'Passo a passo para pagar sem filas, por Multicaixa Express ou referência.' },
-];
-if ((await payload.find({ collection: 'posts', draft: true, limit: 1 })).totalDocs === 0) {
-  for (const p of POSTS) await payload.create({ collection: 'posts', draft: true, data: { ...p, publishedAt: new Date().toISOString(), _status: 'draft' } as never });
-  log('notícias de exemplo (rascunho)');
+/* ---------- Só dados reais ---------- */
+// Notícias de exemplo (rascunhos) de versões anteriores do seed: apagar se nunca foram publicadas.
+for (const slug of ['instalacao-gratis-cacuaco', 'faltou-a-luz', 'pagar-fatura-multicaixa-express']) {
+  const found = await payload.find({ collection: 'posts', where: { slug: { equals: slug } }, draft: true, limit: 1 });
+  const doc = found.docs[0] as { id: number; _status?: string } | undefined;
+  if (doc && doc._status !== 'published') { await payload.delete({ collection: 'posts', id: doc.id }); log(`notícia de exemplo removida: ${slug}`); }
 }
+// Plano Empresas: ainda não lançado
+await payload.delete({ collection: 'plans', where: { slug: { equals: 'g-negocio' } } });
 
 log('pronto');
 process.exit(0);

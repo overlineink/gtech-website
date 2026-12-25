@@ -9,9 +9,9 @@ export const company = {
   name: 'G Tecnologia',
   legalName: 'Gtech', // [confirmar denominação social completa]
   tagline: 'Abrace o futuro',
-  nif: '[000000000]',
-  inacomLicense: '[000]',
-  address: '[Morada], Luanda, Angola',
+  nif: '', // preencher no CMS quando a G Tecnologia enviar
+  inacomLicense: '', // preencher no CMS quando a G Tecnologia enviar
+  address: 'Cacuaco, Luanda, Angola',
   phone24h: { label: '924 423 712', href: 'tel:+244924423712' },
   whatsapp: { label: '924 423 712', href: 'https://wa.me/244924423712' }, // [confirmar se o WhatsApp usa o mesmo número]
   email: { label: 'geral@gtech.ao', href: 'mailto:geral@gtech.ao' },
@@ -73,7 +73,7 @@ export const contactPreferences = ['WhatsApp', 'Chamada', 'SMS', 'E-mail'] as co
 export const faq = [
   {
     q: 'Quanto tempo demora a instalação?',
-    a: 'Em Cacuaco, [24 a 48 horas] depois de confirmado o pedido. Noutras zonas fazemos primeiro um estudo de viabilidade (linha de vista da antena). A instalação custa 75 000 Kz mais a primeira mensalidade.',
+    a: 'Em Cacuaco, 24 a 48 horas depois de confirmado o pedido. Noutras zonas fazemos primeiro um estudo de viabilidade (linha de vista da antena). A instalação custa 75 000 Kz mais a primeira mensalidade.',
   },
   {
     q: 'Fiquei sem internet quando faltou a luz. É avaria?',
@@ -85,6 +85,6 @@ export const faq = [
   },
   {
     q: 'Que formas de pagamento aceitam?',
-    a: 'Multicaixa Express e referência Multicaixa, na Área de Cliente. [Confirmar outras formas com a G Tecnologia.]',
+    a: 'Multicaixa Express e referência Multicaixa, na Área de Cliente.',
   },
 ];
